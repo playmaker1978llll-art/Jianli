@@ -107,6 +107,7 @@ body {
   --accent: #cc7a70;
   --text-on-accent: #201514;
   background-color: #100f10;
+  overflow: clip;
 }
 
 .portfolio-section-title {
@@ -166,6 +167,29 @@ body {
   align-items: start;
   min-width: 0;
   gap: 1.25rem;
+}
+
+.iron-project[data-project="sanqiuye-launcher"] {
+  position: relative;
+  isolation: isolate;
+}
+
+.iron-project[data-project="sanqiuye-launcher"]::before {
+  position: absolute;
+  z-index: -1;
+  grid-area: 1 / 1 / 2 / 2;
+  inset: -1.25rem -50vw -0.8rem 0.75rem;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 2px, #e1ddd407 2px 3px, transparent 3px 6px),
+    linear-gradient(100deg, #1b1b1c, #252426);
+  clip-path: polygon(1.15rem 0, 100% 0, 100% 100%, 0 100%, 0 1.15rem);
+  content: "";
+  pointer-events: none;
+}
+
+.iron-project[data-project="community-demo"] .iron-visual {
+  outline: 1px solid #746d68;
+  outline-offset: -1px;
 }
 
 .iron-visual {
@@ -249,6 +273,11 @@ body {
 
   .iron-project:nth-child(6n + 4) .iron-visual {
     grid-area: visual;
+  }
+
+  .iron-project[data-project="sanqiuye-launcher"]:nth-child(6n + 4)::before {
+    grid-area: visual;
+    inset: -2rem -50vw -2rem 2.25rem;
   }
 
   .iron-project:nth-child(6n + 4) .iron-project-copy {

@@ -401,6 +401,7 @@ export function PortfolioApp() {
                     key={project.id}
                     onClick={() => setSelectedProject(project)}
                     className="iron-project group cursor-pointer"
+                    data-project={project.id}
                   >
                     <div className="iron-visual">
                       <ProjectVisualPreview project={project} compact />

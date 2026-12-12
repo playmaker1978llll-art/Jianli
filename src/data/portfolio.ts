@@ -1,0 +1,318 @@
+export type ThemeId = "crimson" | "archive" | "noir";
+
+export type ProjectCategory = "video" | "miniprogram" | "website" | "app";
+
+export interface ThemeMeta {
+  id: ThemeId;
+  name: string;
+  shortName: string;
+  englishTag: string;
+  description: string;
+  previewColors: [string, string, string];
+}
+
+export interface PortfolioProject {
+  id: string;
+  code: string;
+  category: ProjectCategory;
+  categoryLabel: string;
+  title: string;
+  subtitle: string;
+  durationOrScale: string;
+  status: string;
+  summary: string;
+  whyCreated: string;
+  inspirationSource: string;
+  tapNowAngle: string;
+  toolsOrStack: string[];
+  keyHighlights: string[];
+  metricsOrReview?: string;
+  /**
+   * 将视频放入 public/videos/ 后填写如 "/videos/demo.mp4"，留空则展示交互式视觉封面
+   */
+  videoUrl?: string;
+  posterUrl?: string;
+  posterSize?: { width: number; height: number };
+  screenshots?: { src: string; label: string; width: number; height: number }[];
+  miniProgramCode?: string;
+  liveUrl?: string;
+  accessNote?: string;
+  visualAccent: {
+    primary: string;
+    secondary: string;
+    pattern: "cinema" | "grid" | "signal" | "dossier";
+    badgeText: string;
+  };
+}
+
+export interface InspirationEntry {
+  id: string;
+  index: string;
+  title: string;
+  sourceName: string;
+  platformTag: string;
+  whatInspiredMe: string;
+  whyItSpread: string;
+  howToRemixWithTapNow: string;
+  tags: string[];
+}
+
+export interface CreatorProfile {
+  name: string;
+  roleTitle: string;
+  badgeLabel: string;
+  heroHeadline: string;
+  heroSubheadline: string;
+  statementTitle: string;
+  statementParagraphs: string[];
+  principles: {
+    title: string;
+    detail: string;
+  }[];
+  contact: {
+    email: string;
+    wechat: string;
+    socialHandle: string;
+    availability: string;
+  };
+}
+
+export const THEME_EDITIONS: ThemeMeta[] = [
+  {
+    id: "crimson",
+    name: "赤铁 · 工业版",
+    shortName: "赤铁",
+    englishTag: "IRONWORKS / GOTHIC",
+    description: "锈红压在铁灰网格上，硬边与高反差突出网感、短片张力与核心观点。",
+    previewColors: ["#09090B", "#E11D2E", "#FAFAFA"],
+  },
+  {
+    id: "archive",
+    name: "复盘手记 · 怀旧手稿",
+    shortName: "复盘手记",
+    englishTag: "HISTORICAL NOTEBOOK",
+    description: "草地上错落摆放的纸质手册，保留套色印章、批注和旧纸纹理。",
+    previewColors: ["#EFE8D8", "#8B261D", "#2B2118"],
+  },
+  {
+    id: "noir",
+    name: "暗夜画廊 · 星空展馆",
+    shortName: "暗夜画廊",
+    englishTag: "STARRY GALLERY",
+    description: "近黑的展厅里，弧形星带徐徐闪烁，星尘散在各件作品周围。",
+    previewColors: ["#05070E", "#E2B887", "#F8FAFC"],
+  },
+];
+
+export const CREATOR_PROFILE: CreatorProfile = {
+  name: "个人作品集",
+  roleTitle: "AI 视频创作 · 独立开发 · 社区策划",
+  badgeLabel: "投递 TapNow",
+  heroHeadline: "把刷到的点子、自己遇到的问题，做成能看、能用、能接着改的作品。",
+  heroSubheadline: "AI 短片、微信小程序、Android 软件、社区网站和《我的世界》启动器。",
+  statementTitle: "从游戏社区走到 AI 创作",
+  statementParagraphs: [
+    "我今年 18 岁。16 岁时在抖音直播《使命召唤》，曾有过官方签约机会，因为年龄没签成。我也当过《我的世界》公会会长，为两个服务器提供过策划参考。公会高峰时有约 100 人，清理长期不活跃的成员后还有 80 多人。给这么多人同步整合包，是我自己做启动器的起点。",
+    "我做过前端和后端，也做过微信小程序和 Android 软件。我喜欢从自己真会用的东西开始，比如为了背题做刷题工具，再把网页端一起更新。技术还在磨，最近也在摸索怎样把选题、生成和剪辑串成自己的工作流。",
+    "我买过影视飓风的课，也为 AI 视频买过两次生成积分，花了两百多元。积分有限的时候，我更在意先用少量镜头验证创意。看到 TapNow 的招聘，我想试着把平时追热点、找小众配乐和动手做内容这几件事放到一起。",
+  ],
+  principles: [
+    {
+      title: "我怎么判断一个梗值得跟",
+      detail: "我常刷 B 站、X 和 TikTok，会留意小众内容里哪些梗正在被不同账号复刻。先看观众在讨论哪一拍，再判断它能不能变成自己的版本。",
+    },
+    {
+      title: "我怎么找配乐",
+      detail: "我喜欢翻小众音乐，找能配合转场、停顿和反差的那一拍。",
+    },
+    {
+      title: "我在研究什么工作流",
+      detail: "先用少量镜头试钩子，再决定值得为哪些镜头花生成额度。接下来想把选曲、提示词和不同版本的结果一起记录，方便下一条复用。",
+    },
+  ],
+  contact: {
+    email: "2111243505@qq.com",
+    wechat: "yuenan-333",
+    socialHandle: "B 站 LV6（小闪电） · 也使用 X、TikTok",
+    availability: "可通过邮件或微信联系我，交流作品与制作过程。",
+  },
+};
+
+export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
+  {
+    id: "counselor-parody",
+    code: "AI-01",
+    category: "video",
+    categoryLabel: "AI 短片",
+    title: "导员驾驶机甲",
+    subtitle: "校园熟人梗 × 机甲电影",
+    durationOrScale: "20 秒 · 横屏",
+    status: "恶搞版本",
+    summary: "把自己的导员放进一段机甲电影式的恶搞短片。画面从夜间城市和飞行器切进驾驶舱，再到街道上的机甲交战。",
+    whyCreated: "想试试一个校园熟人梗，进了拍得很严肃的科幻场景后，能不能只靠人物和场景的反差逗到人。",
+    inspirationSource: "校园熟人之间的玩笑，以及科幻电影用远景、头盔特写和驾驶舱交代驾驶员身份的方式。",
+    tapNowAngle: "如果继续做这个玩法，可以把夜景、头盔特写和机甲登场固定成三个镜头，请参与者换上自己的头像。",
+    toolsOrStack: ["AI 视频生成", "剪辑"],
+    keyHighlights: ["用冷色夜景和头盔特写先建立严肃语气，再揭晓驾驶员。"],
+    videoUrl: "/videos/counselor-parody.mp4",
+    posterUrl: "/projects/counselor-parody.webp",
+    visualAccent: { primary: "#38a5ba", secondary: "#0f2232", pattern: "cinema", badgeText: "导员版" },
+  },
+  {
+    id: "mecha-demo",
+    code: "AI-02",
+    category: "video",
+    categoryLabel: "AI 短片",
+    title: "机甲降临 Demo",
+    subtitle: "积分有限时留下的镜头样片",
+    durationOrScale: "20 秒 · 横屏",
+    status: "Demo",
+    summary: "用机甲入场、驾驶舱、雨夜街道和落地镜头搭出一段机甲短片的骨架。生成积分不够，这版停在样片阶段。",
+    whyCreated: "先试清楚机甲的体量、驾驶舱的氛围和落地的节奏，再决定哪些镜头值得继续花积分打磨。",
+    inspirationSource: "科幻机甲片里的入场镜头，尤其是用城市尺度和地面视角让观众感到机甲有多大。",
+    tapNowAngle: "可以先固定这几个关键镜头，逐个比较同一镜头的版本，等风格和节奏确定后再生成衔接镜头。",
+    toolsOrStack: ["AI 视频生成", "剪辑"],
+    keyHighlights: ["用机甲和雨夜街景的比例建立体量感。", "保留预算约束下的 Demo，记录实际试到哪一步。"],
+    videoUrl: "/videos/mecha-demo.mp4",
+    posterUrl: "/projects/mecha-demo.webp",
+    visualAccent: { primary: "#678ecb", secondary: "#111725", pattern: "cinema", badgeText: "机甲样片" },
+  },
+  {
+    id: "personality-promo",
+    code: "AI-03",
+    category: "video",
+    categoryLabel: "AI 短片",
+    title: "《性格人格探究殿》宣传片",
+    subtitle: "给自己的微信小程序做一条竖屏短片",
+    durationOrScale: "18.5 秒 · 竖屏",
+    status: "成片",
+    summary: "从一个人拿起手机拍到选择题，再切到测试结果页。用 18.5 秒让观众看到这个小程序怎么用。",
+    whyCreated: "想用一条短片把小程序讲清楚，让观众看完知道从哪里开始答题、做完会看到什么。",
+    inspirationSource: "把短视频里的生活场景和产品实录放在一起，让界面直接承担功能说明。",
+    tapNowAngle: "可把生活场景、答题过程、结果揭晓拆成三个片段，同一个结构可以替换成不同测试的宣传片。",
+    toolsOrStack: ["AI 视频", "微信小程序", "竖屏剪辑"],
+    keyHighlights: ["用手机页面展示答题与结果。", "竖屏源片按原比例播放。"],
+    videoUrl: "/videos/personality-promo.mp4",
+    posterUrl: "/projects/personality-promo.webp",
+    miniProgramCode: "/projects/personality-code.png",
+    accessNote: "微信扫描小程序码，或搜索「性格人格探究殿」体验。",
+    visualAccent: { primary: "#9189dc", secondary: "#1b2040", pattern: "cinema", badgeText: "产品宣传" },
+  },
+  {
+    id: "sanqiuye-launcher",
+    code: "APP-01",
+    category: "app",
+    categoryLabel: "桌面软件",
+    title: "三秋叶 · Minecraft 启动器",
+    subtitle: "给公会同步整合包的自研启动器",
+    durationOrScale: "Minecraft 公会项目",
+    status: "界面展示",
+    summary: "PCL 当时关闭后，我决定自己做启动器。作为公会会长，我最想解决的是用同一份整合包把约百人的公会拉到同一个版本上。",
+    whyCreated: "公会高峰期约 100 人，清理长期不活跃成员后仍有 80 多人。我希望从启动器入口统一管理成员需要用到的游戏版本和整合包。",
+    inspirationSource: "来自管理 Minecraft 公会的日常。我也曾为两个服务器提供策划参考，对玩家端和管理端各自需要的操作有实际体会。",
+    tapNowAngle: "可以做一条具体场景的功能演示，从选实例、确认对的版本，到开游戏，把同步整合包的缘由讲明白。",
+    toolsOrStack: ["桌面客户端", "Minecraft 整合包"],
+    keyHighlights: ["界面包括版本中心、模组中心、整合包、资源包和实例启动。"],
+    posterUrl: "/projects/sanqiuye-launcher.png",
+    visualAccent: { primary: "#66a884", secondary: "#192e2d", pattern: "grid", badgeText: "玩家端" },
+  },
+  {
+    id: "community-demo",
+    code: "WEB-01",
+    category: "website",
+    categoryLabel: "自建网站",
+    title: "安域社区 · 网站 Demo",
+    subtitle: "论坛、聊天室与管理后台",
+    durationOrScale: "网站原型",
+    status: "Demo",
+    summary: "自己搭建的社区网站 Demo。访客端有论坛、聊天室和公告，管理后台能看到浏览、注册、活跃与内容统计。录屏展示了早期「星海社区」原型中的论坛、聊天和组织入口。",
+    whyCreated: "想把社区网站做成一个可以迭代的原型，边搭边看哪些社区需求值得先做。",
+    inspirationSource: "自己管理游戏公会，以及参与服务器策划参考的经历。",
+    tapNowAngle: "如果继续做，可以挑一个具体社区活动做成短视频邀请，让成员替换素材生成自己的活动预告。",
+    toolsOrStack: ["前端开发", "后端开发"],
+    keyHighlights: ["论坛支持按主题浏览与搜索帖子。", "管理端可以查看访问趋势、页面排行和内容统计。"],
+    videoUrl: "/videos/anyu-community-demo.mp4",
+    posterUrl: "/projects/anyu-forum.webp",
+    screenshots: [
+      { src: "/projects/anyu-admin.webp", label: "管理后台 · 浏览趋势与内容统计", width: 1440, height: 595 },
+      { src: "/projects/anyu-forum.webp", label: "访客端 · 论坛与频道导航", width: 1440, height: 640 },
+    ],
+    visualAccent: { primary: "#d89e66", secondary: "#2e2220", pattern: "grid", badgeText: "社区原型" },
+  },
+  {
+    id: "personality-mini-program",
+    code: "MP-01",
+    category: "miniprogram",
+    categoryLabel: "微信小程序",
+    title: "性格人格探究殿",
+    subtitle: "在微信里体验不同的人格与性格测试",
+    durationOrScale: "自研微信小程序",
+    status: "可在微信搜索",
+    summary: "自己做的微信小程序，里面有不同的性格和人格测试，答完可以查看自己的测试结果。",
+    whyCreated: "想做一个在微信里点开就能尝试的测试工具，再用短片把答题和查看结果的体验拍出来。",
+    inspirationSource: "人格测试里让人想问朋友「你测出来是什么」的分享习惯。",
+    tapNowAngle: "可以围绕一组测试结果设计同款竖屏模板，让用户换成自己的结果，做成轻量分享视频。",
+    toolsOrStack: ["微信小程序"],
+    keyHighlights: ["可以选择不同测试并查看结果。", "为小程序独立制作了一支 18.5 秒宣传片。"],
+    miniProgramCode: "/projects/personality-code.png",
+    accessNote: "微信扫描小程序码，或搜索「性格人格探究殿」。",
+    visualAccent: { primary: "#9189dc", secondary: "#242449", pattern: "signal", badgeText: "微信体验" },
+  },
+  {
+    id: "tiku-android",
+    code: "APP-02",
+    category: "app",
+    categoryLabel: "Android 软件",
+    title: "自用背题软件",
+    subtitle: "Android APK 为主，网页端同步更新",
+    durationOrScale: "Android 与网页端",
+    status: "提供网页入口",
+    summary: "为了自己背题做的刷题软件。日常主要用 Android APK，配套的网页端会同步更新。",
+    whyCreated: "备考时我想有一个随时打开、能按自己的节奏背题的工具，于是先给自己做了一版。",
+    inspirationSource: "来自自己的备考过程和反复刷题的实际需求。",
+    tapNowAngle: "如果做产品演示，可以从一次碎片时间背题开始，把打开手机、找到题目和完成一轮练习剪成一条短片。",
+    toolsOrStack: ["Android APK", "Web"],
+    keyHighlights: ["支持继续做题、考试、背题和重练错题。", "科目卡片展示练习进度和正确率，Android 与网页端同步更新。"],
+    posterUrl: "/projects/tiku-android.webp",
+    posterSize: { width: 768, height: 1706 },
+    liveUrl: "https://playmaker1978llll-art.github.io/-Tiku/",
+    accessNote: "点击「打开在线演示」体验网页端，APK 可联系我了解。",
+    visualAccent: { primary: "#5f90a2", secondary: "#1b3035", pattern: "dossier", badgeText: "背题工具" },
+  },
+];
+
+export const WEBSITE_INSPIRATIONS: InspirationEntry[] = [
+  {
+    id: "ins-visual",
+    index: "01",
+    title: "从展厅式网页借来的开场",
+    sourceName: "雕塑展厅网页与录屏",
+    platformTag: "网站灵感",
+    whatInspiredMe: "大画面、少量文字和点击后才触发的开场，适合给作品集立一个第一眼就能记住的入口。",
+    whyItSpread: "先让访客看到一个清楚的主视觉，再提供浏览作品的入口，访客能快速知道站里有什么。",
+    howToRemixWithTapNow: "如果改成一条短片，可以把雕塑背景替换为不同作品画面，保留横纹揭幕和固定标题。",
+    tags: ["展厅构图", "横纹揭幕"],
+  },
+  {
+    id: "ins-content",
+    index: "02",
+    title: "从熟人梗找到可复刻的反差",
+    sourceName: "导员机甲恶搞",
+    platformTag: "选题观察",
+    whatInspiredMe: "观众越熟悉原本的人物身份，看到他出现在完全意外的场景里，反差越容易成立。",
+    whyItSpread: "熟人可以共享同一个笑点。要走出熟人圈，得让不认识主角的人也能看懂这种身份错位。",
+    howToRemixWithTapNow: "先固定做成「日常身份 → 电影场景揭晓」的结构，再让参与者替换自己的照片。",
+    tags: ["内容钩子", "用户参与"],
+  },
+  {
+    id: "ins-workflow",
+    index: "03",
+    title: "把有限积分花在关键镜头上",
+    sourceName: "机甲 Demo 的试做经历",
+    platformTag: "工作流研究",
+    whatInspiredMe: "生成积分不够时，我更需要先判断哪些镜头能撑起成片，再决定接下来做什么。",
+    whyItSpread: "先把观众第一眼看到的画面和反差镜头做清楚，才有依据判断这条短片能不能留住人。",
+    howToRemixWithTapNow: "我想试着用固定镜头表记录参考、提示词和输出版本，先验核心镜头，最后才补过渡画面。",
+    tags: ["预算约束", "镜头验证"],
+  },
+];

@@ -16,6 +16,7 @@ import { useTheme } from "./ThemeContext";
 import { Navbar } from "./Navbar";
 import { ContactDetails } from "./ContactDetails";
 import { CreatorStatement } from "./CreatorStatement";
+import DepthText from "./DepthText";
 import { NoirExhibition } from "./NoirExhibition";
 import { ThemeBackdrop } from "./ThemeBackdrop";
 import { IntroCurtain } from "./IntroCurtain";
@@ -120,7 +121,30 @@ export function PortfolioApp() {
             <p className="portfolio-hero-categories">
               {theme === "crimson" ? "AI 视频 · 小程序 · 软件与网站" : theme === "archive" ? "复盘手记" : "暗夜画廊"}
             </p>
-            <h1 ref={heroHeading} tabIndex={-1}>个人作品集</h1>
+            <h1 ref={heroHeading} tabIndex={-1}>
+              <DepthText
+                key={hasEntered ? "entered" : "preview"}
+                text="个人作品集"
+                layers={34}
+                depth={2.4}
+                depthColor="#3b82f6"
+                gradientDepth={false}
+                hoverPush={0.5}
+                float={false}
+                tilt={7.5}
+                pointerTracking={hasEntered}
+                smoothing={0.14}
+                perspective={900}
+                autoOrbit={hasEntered}
+                orbitSpeed={0.35}
+                fontSize="clamp(3rem, 12vw, 7rem)"
+                fontWeight={900}
+                shadow
+                outline={false}
+                intro={hasEntered}
+                faceColor="currentColor"
+              />
+            </h1>
             <p className="portfolio-hero-caption">{editionCopy.heroCaption}</p>
           </div>
 

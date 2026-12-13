@@ -1,33 +1,19 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
-import { GALLERY_COPY } from "@/data/portfolio";
+import { EDITION_COPY } from "@/data/portfolio";
+import { useTheme } from "./ThemeContext";
 
-export function Navbar({ hero }: { hero: RefObject<HTMLElement | null> }) {
-  const [isDocked, setIsDocked] = useState(false);
-  const header = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const cover = hero.current;
-    const nav = header.current;
-    if (!cover || !nav) return;
-
-    const threshold = nav.offsetHeight + 1;
-    const observer = new IntersectionObserver(
-      ([entry]) => setIsDocked(entry.boundingClientRect.bottom <= threshold),
-      { rootMargin: `-${threshold}px 0px 0px` },
-    );
-    observer.observe(cover);
-    return () => observer.disconnect();
-  }, [hero]);
+export function Navbar() {
+  const { theme } = useTheme();
+  const copy = EDITION_COPY[theme];
 
   return (
-    <header ref={header} className="portfolio-nav" data-docked={isDocked}>
+    <header className="portfolio-nav">
       <div className="portfolio-nav-inner">
         <nav aria-label="作品集导航" className="portfolio-nav-links">
-          <a href="#statement">{GALLERY_COPY.statementLink}</a>
-          <a href="#projects">{GALLERY_COPY.projectsTitle}</a>
-          <a href="#inspirations">{GALLERY_COPY.inspirationsTitle}</a>
+          <a href="#statement">{copy.statementLink}</a>
+          <a href="#projects">{copy.projectsTitle}</a>
+          <a href="#inspirations">{copy.inspirationsLink}</a>
         </nav>
         <a href="#top" className="portfolio-nav-brand">个人档案</a>
         <a href="#intro-contact" className="portfolio-nav-contact">联系</a>

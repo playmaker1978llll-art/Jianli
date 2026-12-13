@@ -4,6 +4,7 @@ import Image from "next/image";
 import React from "react";
 import { publicAsset } from "@/app/public-asset";
 import { PortfolioProject } from "@/data/portfolio";
+import { useTheme } from "./ThemeContext";
 import { Film, Globe, Monitor, Play, Smartphone } from "lucide-react";
 
 interface ProjectVisualPreviewProps {
@@ -12,6 +13,7 @@ interface ProjectVisualPreviewProps {
 }
 
 export function ProjectVisualPreview({ project, compact = true }: ProjectVisualPreviewProps) {
+  const { theme } = useTheme();
   const { visualAccent, category, videoUrl, posterUrl, posterSize } = project;
   const poster = posterUrl ? publicAsset(posterUrl) : undefined;
 
@@ -65,22 +67,48 @@ export function ProjectVisualPreview({ project, compact = true }: ProjectVisualP
   const CategoryIcon =
     category === "video" ? Film : category === "miniprogram" ? Smartphone : category === "app" ? Monitor : Globe;
 
-  const highlightColor = "var(--accent)";
+  // Theme-adapted visual frame styling
+  const frameBg =
+    theme === "archive"
+      ? "linear-gradient(135deg, #3b2d22 0%, #241b14 70%, #5c241c 100%)"
+      : theme === "noir"
+        ? "linear-gradient(155deg, #171719, #08080b)"
+        : `linear-gradient(135deg, ${visualAccent.secondary} 0%, #09090b 65%, ${visualAccent.primary}33 100%)`;
+
+  const highlightHex = theme === "noir" ? "#e2b887" : theme === "archive" ? "#c2410c" : visualAccent.primary;
 
   return (
     <div
       className="relative aspect-[16/10] w-full overflow-hidden border"
       style={{
-        borderColor: "var(--accent-border)",
+        borderColor: theme === "noir" ? "rgba(226,184,135,0.28)" : "var(--border-subtle)",
         borderRadius: "calc(var(--radius-card) - 1px)",
-        background: "linear-gradient(155deg, #181d2b, #080a12)",
+        background: frameBg,
       }}
     >
+      {/* Archive sepia photo corner marks */}
+      {theme === "archive" && (
+        <div className="pointer-events-none absolute inset-2.5 border border-amber-100/20">
+          <span className="absolute -left-1 -top-1 h-2.5 w-2.5 border-l-2 border-t-2 border-amber-200/45" />
+          <span className="absolute -right-1 -top-1 h-2.5 w-2.5 border-r-2 border-t-2 border-amber-200/45" />
+          <span className="absolute -bottom-1 -left-1 h-2.5 w-2.5 border-b-2 border-l-2 border-amber-200/45" />
+          <span className="absolute -bottom-1 -right-1 h-2.5 w-2.5 border-b-2 border-r-2 border-amber-200/45" />
+        </div>
+      )}
+
+      {/* Pattern overlays */}
+      {visualAccent.pattern === "cinema" && theme === "crimson" && (
+        <div className="pointer-events-none absolute inset-0 opacity-35">
+          <div className="absolute inset-x-0 top-3 h-px" style={{ backgroundColor: highlightHex }} />
+          <div className="absolute inset-x-0 bottom-3 h-px" style={{ backgroundColor: highlightHex }} />
+        </div>
+      )}
+
       {visualAccent.pattern === "grid" && (
         <div
           className="pointer-events-none absolute inset-0 opacity-20"
           style={{
-            backgroundImage: "linear-gradient(to right, var(--accent-soft) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / 12%) 1px, transparent 1px)",
+            backgroundImage: `linear-gradient(to right, ${highlightHex}55 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)`,
             backgroundSize: "24px 24px",
           }}
         />
@@ -88,7 +116,7 @@ export function ProjectVisualPreview({ project, compact = true }: ProjectVisualP
 
       {visualAccent.pattern === "signal" && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-30">
-          <div className="h-32 w-32 rounded-full border-2" style={{ borderColor: highlightColor }} />
+          <div className="h-32 w-32 rounded-full border-2" style={{ borderColor: highlightHex }} />
           <div className="absolute h-48 w-48 rounded-full border border-dashed border-white/40" />
         </div>
       )}
@@ -99,11 +127,11 @@ export function ProjectVisualPreview({ project, compact = true }: ProjectVisualP
           className="font-mono-code inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-medium tracking-wider text-white"
           style={{
             backgroundColor: "rgba(9, 9, 11, 0.72)",
-            border: "1px solid var(--accent-border)",
+            border: `1px solid ${highlightHex}88`,
             borderRadius: "var(--radius-btn)",
           }}
         >
-          <CategoryIcon className="h-3 w-3" style={{ color: highlightColor }} />
+          <CategoryIcon className="h-3 w-3" style={{ color: highlightHex }} />
           {visualAccent.badgeText}
         </span>
 
@@ -118,7 +146,7 @@ export function ProjectVisualPreview({ project, compact = true }: ProjectVisualP
           <div
             className="flex h-12 w-12 items-center justify-center rounded-full border text-white shadow-lg transition-transform duration-300 group-hover:scale-110"
             style={{
-              backgroundColor: highlightColor,
+              backgroundColor: `${highlightHex}dd`,
               borderColor: "rgba(255,255,255,0.45)",
             }}
           >
@@ -129,14 +157,20 @@ export function ProjectVisualPreview({ project, compact = true }: ProjectVisualP
             className="flex h-11 w-11 items-center justify-center rounded-lg border text-white transition-transform duration-300 group-hover:scale-110"
             style={{
               backgroundColor: "rgba(15, 15, 20, 0.82)",
-              borderColor: "var(--accent-border)",
+              borderColor: `${highlightHex}99`,
             }}
           >
-            <CategoryIcon className="h-5 w-5" style={{ color: highlightColor }} />
+            <CategoryIcon className="h-5 w-5" style={{ color: highlightHex }} />
           </div>
         )}
         <p className="mt-2.5 max-w-[85%] truncate text-xs font-medium text-white/90">
-          查看作品详情
+          {videoUrl
+            ? "点击播放成片与查看复盘"
+            : theme === "archive"
+              ? "翻阅手记条目 · 原由与复盘"
+              : theme === "noir"
+                ? "走近展品 · 查看策展与成片"
+                : "点击展开创作缘起 · 二创拆解"}
         </p>
       </div>
 
@@ -144,7 +178,7 @@ export function ProjectVisualPreview({ project, compact = true }: ProjectVisualP
       <div
         className="absolute bottom-0 left-0 h-1 w-full"
         style={{
-          background: "linear-gradient(90deg, var(--accent), transparent)",
+          background: `linear-gradient(90deg, ${highlightHex}, transparent)`,
         }}
       />
     </div>

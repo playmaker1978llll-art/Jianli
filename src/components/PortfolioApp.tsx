@@ -16,6 +16,7 @@ import { useTheme } from "./ThemeContext";
 import { Navbar } from "./Navbar";
 import { ContactDetails } from "./ContactDetails";
 import { CreatorStatement } from "./CreatorStatement";
+import { NoirExhibition } from "./NoirExhibition";
 import { ThemeBackdrop } from "./ThemeBackdrop";
 import { IntroCurtain } from "./IntroCurtain";
 import { ProjectVisualPreview } from "./ProjectVisualPreview";
@@ -64,6 +65,32 @@ export function PortfolioApp() {
   useEffect(() => {
     if (hasEntered) heroHeading.current?.focus({ preventScroll: true });
   }, [hasEntered]);
+
+  const introduction = (
+    <section id="statement" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+      <CreatorStatement theme={theme} />
+      <div id="intro-contact" className="mt-10 border-t border-[var(--border-subtle)] pt-8 sm:mt-14 sm:pt-10">
+        <ContactDetails />
+      </div>
+    </section>
+  );
+  const projectFilters = (
+    <div className="project-filters" role="group" aria-label="筛选作品">
+      {FILTER_OPTIONS.map((opt) => {
+        return (
+          <button
+            key={opt.key}
+            type="button"
+            onClick={() => setActiveFilter(opt.key)}
+            aria-pressed={activeFilter === opt.key}
+          >
+            <span>{opt.label}</span>
+            <span className="font-mono-code opacity-75">{counts[opt.key]}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
 
   return (
     <div id="top" className="portfolio-top relative min-h-screen">
@@ -117,191 +144,153 @@ export function PortfolioApp() {
             </div>
           </div>
         </section>
-        <section id="statement" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-          <CreatorStatement theme={theme} />
-          <div id="intro-contact" className="mt-10 border-t border-[var(--border-subtle)] pt-8 sm:mt-14 sm:pt-10">
-            <ContactDetails />
-          </div>
-        </section>
-
-        {/* ============================================================
-            02 / PROJECTS SECTION
-           ============================================================ */}
-        <section
-          id="projects"
-          className="border-y py-16 sm:py-20"
-          style={{ borderColor: "var(--border-subtle)" }}
-        >
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="projects-heading">
-              <div>
-                <h2
-                  className="portfolio-section-title font-display"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  {editionCopy.projectsTitle}
-                </h2>
-              </div>
-
-              <div className="project-filters" role="group" aria-label="筛选作品">
-                {FILTER_OPTIONS.map((opt) => {
-                  return (
-                    <button
-                      key={opt.key}
-                      type="button"
-                      onClick={() => setActiveFilter(opt.key)}
-                      aria-pressed={activeFilter === opt.key}
+        {theme === "noir" ? (
+          <NoirExhibition
+            projects={filteredProjects}
+            intro={introduction}
+            filters={projectFilters}
+            showFullExhibition={activeFilter === "all"}
+            onOpen={setSelectedProject}
+          />
+        ) : (
+          <>
+            {introduction}
+            <section
+              id="projects"
+              className="border-y py-16 sm:py-20"
+              style={{ borderColor: "var(--border-subtle)" }}
+            >
+              <div className="mx-auto max-w-6xl px-4 sm:px-6">
+                <div className="projects-heading">
+                  <div>
+                    <h2
+                      className="portfolio-section-title font-display"
+                      style={{ color: "var(--text-primary)" }}
                     >
-                      <span>{opt.label}</span>
-                      <span className="font-mono-code opacity-75">{counts[opt.key]}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+                      {editionCopy.projectsTitle}
+                    </h2>
+                  </div>
 
-            {theme === "archive" ? (
-              <div className="archive-notebooks">
-                {filteredProjects.map((project) => (
-                  <article
-                    key={project.id}
-                    onClick={() => setSelectedProject(project)}
-                    className="theme-card archive-notebook group flex cursor-pointer flex-col p-5 sm:p-7"
-                  >
-                    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-                      <span className="archive-notebook-stamp font-mono-code">手记 · {project.code}</span>
-                      <span className="text-xs text-[var(--text-muted)]">{project.durationOrScale}</span>
-                    </div>
-                    <h3 className="archive-notebook-title font-display">{project.title}</h3>
-                    <p className="mt-3 text-sm leading-7 text-[var(--text-secondary)]">{project.whyCreated}</p>
+                  {projectFilters}
+                </div>
 
-                    <figure className="mt-5">
-                      <div className="archive-notebook-art">
-                        <ProjectVisualPreview project={project} compact />
-                      </div>
-                      <figcaption className="mt-2 text-xs leading-6 text-[var(--text-muted)]">{project.subtitle}</figcaption>
-                    </figure>
-
-                    <aside className="mt-4 border-l-2 border-[var(--border-strong)] pl-3 text-xs leading-6 text-[var(--text-secondary)]">
-                      <p className="mb-1 font-semibold text-[var(--accent)]">下次想试</p>
-                      <p>{project.tapNowAngle}</p>
-                    </aside>
-                    <button type="button" className="mt-5 inline-flex w-fit cursor-pointer items-center gap-1 border-t border-[var(--border-subtle)] pt-3 text-xs font-semibold text-[var(--accent)]">
-                      翻开详录 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  </article>
-                ))}
-              </div>
-            ) : theme === "noir" ? (
-              <div className="noir-exhibition">
-                {filteredProjects.map((project) => (
-                  <article
-                    key={project.id}
-                    onClick={() => setSelectedProject(project)}
-                    className="gallery-project group flex cursor-pointer flex-col"
-                  >
-                    <div className="gallery-visual">
-                      <ProjectVisualPreview project={project} compact />
-                    </div>
-
-                    <div className="gallery-exhibit-label">
-                      <p className="font-mono-code text-[11px] text-[var(--text-muted)]">
-                        {project.code} · {project.categoryLabel} · {project.durationOrScale}
-                      </p>
-                      <h3 className="font-display mt-1 text-xl font-semibold leading-snug text-[var(--text-primary)]">
-                        {project.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-7 text-[var(--text-secondary)]">{project.exhibitCaption}</p>
-                      <button type="button" className="mt-4 inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[var(--accent)]">
-                        查看展品 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </button>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            ) : (
-              <div className="iron-exhibition">
-                {filteredProjects.map((project) => (
-                  <article
-                    key={project.id}
-                    onClick={() => setSelectedProject(project)}
-                    className="iron-project group cursor-pointer"
-                    data-project={project.id}
-                  >
-                    <div className="iron-visual">
-                      <ProjectVisualPreview project={project} compact />
-                    </div>
-
-                    <div className="iron-project-copy">
-                      <div className="flex items-center justify-between gap-2 text-xs">
-                        <span className="font-medium" style={{ color: "var(--accent)" }}>
-                          {project.categoryLabel}
-                        </span>
-                        <span className="font-mono-code" style={{ color: "var(--text-muted)" }}>
-                          {project.status}
-                        </span>
-                      </div>
-
-                      <h3
-                        className="iron-project-title font-display transition-colors group-hover:text-[var(--accent-hover)]"
-                        style={{ color: "var(--text-primary)" }}
+                {theme === "archive" ? (
+                  <div className="archive-notebooks">
+                    {filteredProjects.map((project) => (
+                      <article
+                        key={project.id}
+                        onClick={() => setSelectedProject(project)}
+                        className="theme-card archive-notebook group flex cursor-pointer flex-col p-5 sm:p-7"
                       >
-                        {project.title}
-                      </h3>
+                        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                          <span className="archive-notebook-stamp font-mono-code">手记 · {project.code}</span>
+                          <span className="text-xs text-[var(--text-muted)]">{project.durationOrScale}</span>
+                        </div>
+                        <h3 className="archive-notebook-title font-display">{project.title}</h3>
+                        <p className="mt-3 text-sm leading-7 text-[var(--text-secondary)]">{project.whyCreated}</p>
 
-                      <p className="mt-3 text-sm leading-7" style={{ color: "var(--text-secondary)" }}>
-                        {project.summary}
-                      </p>
+                        <figure className="mt-5">
+                          <div className="archive-notebook-art">
+                            <ProjectVisualPreview project={project} compact />
+                          </div>
+                          <figcaption className="mt-2 text-xs leading-6 text-[var(--text-muted)]">{project.subtitle}</figcaption>
+                        </figure>
 
-                      <div
-                        className="mt-4 border-l-2 pl-3 text-xs leading-5"
-                        style={{
-                          borderColor: "var(--accent)",
-                          color: "var(--text-muted)",
-                        }}
+                        <aside className="mt-4 border-l-2 border-[var(--border-strong)] pl-3 text-xs leading-6 text-[var(--text-secondary)]">
+                          <p className="mb-1 font-semibold text-[var(--accent)]">下次想试</p>
+                          <p>{project.tapNowAngle}</p>
+                        </aside>
+                        <button type="button" className="mt-5 inline-flex w-fit cursor-pointer items-center gap-1 border-t border-[var(--border-subtle)] pt-3 text-xs font-semibold text-[var(--accent)]">
+                          翻开详录 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="iron-exhibition">
+                    {filteredProjects.map((project) => (
+                      <article
+                        key={project.id}
+                        onClick={() => setSelectedProject(project)}
+                        className="iron-project group cursor-pointer"
+                        data-project={project.id}
                       >
-                        <span className="font-semibold" style={{ color: "var(--text-primary)" }}>
-                          制作细节
-                        </span>
-                        <p className="mt-1">{project.keyHighlights[0]}</p>
-                      </div>
-
-                      <div
-                        className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs"
-                        style={{ borderColor: "var(--border-subtle)" }}
-                      >
-                        <div className="flex flex-wrap gap-1.5">
-                          {project.toolsOrStack.slice(0, 2).map((t) => (
-                            <span
-                              key={t}
-                              className="font-mono-code px-2 py-0.5 text-[11px]"
-                              style={{
-                                backgroundColor: "var(--bg-surface-2)",
-                                color: "var(--text-secondary)",
-                                borderRadius: "var(--radius-btn)",
-                              }}
-                            >
-                              {t}
-                            </span>
-                          ))}
+                        <div className="iron-visual">
+                          <ProjectVisualPreview project={project} compact />
                         </div>
 
-                        <button
-                          type="button"
-                          className="inline-flex shrink-0 cursor-pointer items-center gap-1 font-semibold"
-                          style={{ color: "var(--accent)" }}
-                        >
-                          展开拆解
-                          <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </button>
-                      </div>
-                    </div>
-                  </article>
-                ))}
+                        <div className="iron-project-copy">
+                          <div className="flex items-center justify-between gap-2 text-xs">
+                            <span className="font-medium" style={{ color: "var(--accent)" }}>
+                              {project.categoryLabel}
+                            </span>
+                            <span className="font-mono-code" style={{ color: "var(--text-muted)" }}>
+                              {project.status}
+                            </span>
+                          </div>
+
+                          <h3
+                            className="iron-project-title font-display transition-colors group-hover:text-[var(--accent-hover)]"
+                            style={{ color: "var(--text-primary)" }}
+                          >
+                            {project.title}
+                          </h3>
+
+                          <p className="mt-3 text-sm leading-7" style={{ color: "var(--text-secondary)" }}>
+                            {project.summary}
+                          </p>
+
+                          <div
+                            className="mt-4 border-l-2 pl-3 text-xs leading-5"
+                            style={{
+                              borderColor: "var(--accent)",
+                              color: "var(--text-muted)",
+                            }}
+                          >
+                            <span className="font-semibold" style={{ color: "var(--text-primary)" }}>
+                              制作细节
+                            </span>
+                            <p className="mt-1">{project.keyHighlights[0]}</p>
+                          </div>
+
+                          <div
+                            className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs"
+                            style={{ borderColor: "var(--border-subtle)" }}
+                          >
+                            <div className="flex flex-wrap gap-1.5">
+                              {project.toolsOrStack.slice(0, 2).map((t) => (
+                                <span
+                                  key={t}
+                                  className="font-mono-code px-2 py-0.5 text-[11px]"
+                                  style={{
+                                    backgroundColor: "var(--bg-surface-2)",
+                                    color: "var(--text-secondary)",
+                                    borderRadius: "var(--radius-btn)",
+                                  }}
+                                >
+                                  {t}
+                                </span>
+                              ))}
+                            </div>
+
+                            <button
+                              type="button"
+                              className="inline-flex shrink-0 cursor-pointer items-center gap-1 font-semibold"
+                              style={{ color: "var(--accent)" }}
+                            >
+                              展开拆解
+                              <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-        </section>
+            </section>
+          </>
+        )}
 
         {/* ============================================================
             03 / WEBSITE INSPIRATIONS & PLAYBOOK SECTION

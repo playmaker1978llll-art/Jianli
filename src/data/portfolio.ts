@@ -21,6 +21,7 @@ export interface PortfolioProject {
   durationOrScale: string;
   status: string;
   summary: string;
+  exhibitCaption: string;
   whyCreated: string;
   inspirationSource: string;
   tapNowAngle: string;
@@ -104,6 +105,44 @@ export const THEME_EDITIONS: ThemeMeta[] = [
   },
 ];
 
+export const EDITION_COPY = {
+  crimson: {
+    heroCaption: "AI 短片、独立开发与社区项目。每件作品都有一份制作拆解。",
+    projectLink: "查看项目",
+    projectsTitle: "项目陈列",
+    statementLink: "创作者档案",
+    inspirationsTitle: "选题与制作拆解",
+    inspirationsLink: "选题拆解",
+    inspirationLabels: ["参考", "吸引力", "可复刻的做法"],
+  },
+  archive: {
+    heroCaption: "这几本手记，记着我为什么动手，还有每一版试到了哪儿。",
+    projectLink: "翻看手记",
+    projectsTitle: "摊在草地上的手记",
+    statementLink: "手记序言",
+    inspirationsTitle: "留在页边的笔记",
+    inspirationsLink: "页边笔记",
+    inspirationLabels: ["当时看见的", "我记下来的原因", "下回可以这样试"],
+  },
+  noir: {
+    heroCaption: "星空下陈列着三支短片和几件日常工具。可以从任何一件作品看起。",
+    projectLink: "进入展厅",
+    projectsTitle: "星空展厅",
+    statementLink: "策展人手札",
+    inspirationsTitle: "展览附记",
+    inspirationsLink: "展览附记",
+    inspirationLabels: ["参考作品", "观看线索", "延伸玩法"],
+  },
+} satisfies Record<ThemeId, {
+  heroCaption: string;
+  projectLink: string;
+  projectsTitle: string;
+  statementLink: string;
+  inspirationsTitle: string;
+  inspirationsLink: string;
+  inspirationLabels: [string, string, string];
+}>;
+
 export const CREATOR_PROFILE: CreatorProfile = {
   name: "个人作品集",
   roleTitle: "AI 视频创作 · 独立开发 · 社区策划",
@@ -149,6 +188,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     durationOrScale: "20 秒 · 横屏",
     status: "恶搞版本",
     summary: "把自己的导员放进一段机甲电影式的恶搞短片。画面从夜间城市和飞行器切进驾驶舱，再到街道上的机甲交战。",
+    exhibitCaption: "夜色里的城市把画面让给驾驶舱。头盔揭晓的那一刻，科幻片忽然变成了熟人玩笑。",
     whyCreated: "想试试一个校园熟人梗，进了拍得很严肃的科幻场景后，能不能只靠人物和场景的反差逗到人。",
     inspirationSource: "校园熟人之间的玩笑，以及科幻电影用远景、头盔特写和驾驶舱交代驾驶员身份的方式。",
     tapNowAngle: "如果继续做这个玩法，可以把夜景、头盔特写和机甲登场固定成三个镜头，请参与者换上自己的头像。",
@@ -168,6 +208,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     durationOrScale: "20 秒 · 横屏",
     status: "Demo",
     summary: "用机甲入场、驾驶舱、雨夜街道和落地镜头搭出一段机甲短片的骨架。生成积分不够，这版停在样片阶段。",
+    exhibitCaption: "雨夜中的街道给了机甲一个尺度。留意它落地时，画面怎样从远处拉回地面。",
     whyCreated: "先试清楚机甲的体量、驾驶舱的氛围和落地的节奏，再决定哪些镜头值得继续花积分打磨。",
     inspirationSource: "科幻机甲片里的入场镜头，尤其是用城市尺度和地面视角让观众感到机甲有多大。",
     tapNowAngle: "可以先固定这几个关键镜头，逐个比较同一镜头的版本，等风格和节奏确定后再生成衔接镜头。",
@@ -187,6 +228,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     durationOrScale: "18.5 秒 · 竖屏",
     status: "成片",
     summary: "从一个人拿起手机拍到选择题，再切到测试结果页。用 18.5 秒让观众看到这个小程序怎么用。",
+    exhibitCaption: "从拿起手机到看见测试结果，一段十几秒的日常。",
     whyCreated: "想用一条短片把小程序讲清楚，让观众看完知道从哪里开始答题、做完会看到什么。",
     inspirationSource: "把短视频里的生活场景和产品实录放在一起，让界面直接承担功能说明。",
     tapNowAngle: "可把生活场景、答题过程、结果揭晓拆成三个片段，同一个结构可以替换成不同测试的宣传片。",
@@ -208,6 +250,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     durationOrScale: "Minecraft 公会项目",
     status: "界面展示",
     summary: "PCL 当时关闭后，我决定自己做启动器。作为公会会长，我最想解决的是用同一份整合包把约百人的公会拉到同一个版本上。",
+    exhibitCaption: "从「我的工作台」进入同一套整合包。这件桌面作品来自一个《我的世界》公会。",
     whyCreated: "公会高峰期约 100 人，清理长期不活跃成员后仍有 80 多人。我希望从启动器入口统一管理成员需要用到的游戏版本和整合包。",
     inspirationSource: "来自管理 Minecraft 公会的日常。我也曾为两个服务器提供策划参考，对玩家端和管理端各自需要的操作有实际体会。",
     tapNowAngle: "可以做一条具体场景的功能演示，从选实例、确认对的版本，到开游戏，把同步整合包的缘由讲明白。",
@@ -226,6 +269,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     durationOrScale: "网站原型",
     status: "Demo",
     summary: "自己搭建的社区网站 Demo。访客端有论坛、聊天室和公告，管理后台能看到浏览、注册、活跃与内容统计。录屏展示了早期「星海社区」原型中的论坛、聊天和组织入口。",
+    exhibitCaption: "论坛、聊天室和公告是访客看到的三扇门。另一侧的后台记录着社区里发生的事。",
     whyCreated: "想把社区网站做成一个可以迭代的原型，边搭边看哪些社区需求值得先做。",
     inspirationSource: "自己管理游戏公会，以及参与服务器策划参考的经历。",
     tapNowAngle: "如果继续做，可以挑一个具体社区活动做成短视频邀请，让成员替换素材生成自己的活动预告。",
@@ -249,6 +293,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     durationOrScale: "自研微信小程序",
     status: "可在微信搜索",
     summary: "自己做的微信小程序，里面有不同的性格和人格测试，答完可以查看自己的测试结果。",
+    exhibitCaption: "一道道选择题通向自己的测试结果。展品档案里可以找到微信体验码。",
     whyCreated: "想做一个在微信里点开就能尝试的测试工具，再用短片把答题和查看结果的体验拍出来。",
     inspirationSource: "人格测试里让人想问朋友「你测出来是什么」的分享习惯。",
     tapNowAngle: "可以围绕一组测试结果设计同款竖屏模板，让用户换成自己的结果，做成轻量分享视频。",
@@ -268,6 +313,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     durationOrScale: "Android 与网页端",
     status: "提供网页入口",
     summary: "为了自己背题做的刷题软件。日常主要用 Android APK，配套的网页端会同步更新。",
+    exhibitCaption: "进度条、错题和「继续做题」按钮，拼出一个人在备考间隙打开的页面。",
     whyCreated: "备考时我想有一个随时打开、能按自己的节奏背题的工具，于是先给自己做了一版。",
     inspirationSource: "来自自己的备考过程和反复刷题的实际需求。",
     tapNowAngle: "如果做产品演示，可以从一次碎片时间背题开始，把打开手机、找到题目和完成一轮练习剪成一条短片。",

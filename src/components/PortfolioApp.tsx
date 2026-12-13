@@ -5,6 +5,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { publicAsset } from "@/app/public-asset";
 import {
   CREATOR_PROFILE,
+  EDITION_COPY,
   PORTFOLIO_PROJECTS,
   PortfolioProject,
   ProjectCategory,
@@ -13,6 +14,8 @@ import {
 } from "@/data/portfolio";
 import { useTheme } from "./ThemeContext";
 import { Navbar } from "./Navbar";
+import { ContactDetails } from "./ContactDetails";
+import { CreatorStatement } from "./CreatorStatement";
 import { ThemeBackdrop } from "./ThemeBackdrop";
 import { IntroCurtain } from "./IntroCurtain";
 import { ProjectVisualPreview } from "./ProjectVisualPreview";
@@ -20,11 +23,7 @@ import { ProjectModal } from "./ProjectModal";
 import {
   ArrowDown,
   ArrowUpRight,
-  AtSign,
-  Feather,
   Headphones,
-  Mail,
-  MessageSquare,
 } from "lucide-react";
 
 type FilterKey = "all" | ProjectCategory;
@@ -41,6 +40,7 @@ const CHINESE_ORDINALS = ["壹", "贰", "叁", "肆", "伍", "陆"];
 
 export function PortfolioApp() {
   const { theme, setTheme, hasEntered, enter, isRevealing } = useTheme();
+  const editionCopy = EDITION_COPY[theme];
   const [activeFilter, setActiveFilter] = useState<FilterKey>("all");
   const [selectedProject, setSelectedProject] = useState<PortfolioProject | null>(null);
 
@@ -90,14 +90,16 @@ export function PortfolioApp() {
         <section className={hasEntered ? "portfolio-hero" : "portfolio-hero portfolio-hero-preview"}>
           <div className="portfolio-hero-art" aria-hidden="true" />
           <div className="portfolio-hero-title">
-            <p className="portfolio-hero-categories">AI 视频 · 小程序 · 软件与网站</p>
+            <p className="portfolio-hero-categories">
+              {theme === "crimson" ? "AI 视频 · 小程序 · 软件与网站" : theme === "archive" ? "复盘手记" : "暗夜画廊"}
+            </p>
             <h1 ref={heroHeading} tabIndex={-1}>个人作品集</h1>
-            <p className="portfolio-hero-caption">{CREATOR_PROFILE.heroHeadline}</p>
+            <p className="portfolio-hero-caption">{editionCopy.heroCaption}</p>
           </div>
 
           <div id="edition-bar" className="portfolio-hero-controls">
             <a href="#projects" className="portfolio-hero-link">
-              浏览作品
+              {editionCopy.projectLink}
               <ArrowDown size={14} aria-hidden="true" />
             </a>
             <div className="portfolio-editions" role="group" aria-label="作品集风格">
@@ -115,105 +117,11 @@ export function PortfolioApp() {
             </div>
           </div>
         </section>
-        {/* ============================================================
-            01 / STATEMENT SECTION
-           ============================================================ */}
         <section id="statement" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-          {theme === "archive" ? (
-            /* Open Two-Page Notebook Spread */
-            <div className="theme-card p-6 sm:p-10">
-              <div className="grid gap-8 lg:grid-cols-12">
-                <div className="lg:col-span-6 lg:border-r lg:pr-8" style={{ borderColor: "var(--border-subtle)" }}>
-                  <div className="flex items-center gap-2 text-xs font-semibold tracking-widest" style={{ color: "var(--accent)" }}>
-                    <Feather className="h-3.5 w-3.5" />
-                    手记序言 · PREFACE
-                  </div>
-                  <h2 className="font-display mt-2 text-2xl font-bold" style={{ color: "var(--text-primary)" }}>
-                    {CREATOR_PROFILE.statementTitle}
-                  </h2>
-                  <div className="mt-4 space-y-4 text-sm leading-8" style={{ color: "var(--text-secondary)" }}>
-                    {CREATOR_PROFILE.statementParagraphs.map((para) => (
-                      <p key={para}>{para}</p>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="lg:col-span-6 lg:pl-2">
-                  <div className="font-mono-code text-xs tracking-widest" style={{ color: "var(--accent)" }}>
-                    MARGINALIA · 随记三则原则
-                  </div>
-                  <div className="mt-4 space-y-4">
-                    {CREATOR_PROFILE.principles.map((item, idx) => (
-                      <div
-                        key={item.title}
-                        className="border-b pb-4 last:border-b-0 last:pb-0"
-                        style={{ borderColor: "var(--border-subtle)" }}
-                      >
-                        <div className="flex items-baseline gap-2.5">
-                          <span className="font-display text-base font-bold" style={{ color: "var(--accent)" }}>
-                            {CHINESE_ORDINALS[idx]}、
-                          </span>
-                          <h3 className="font-display text-base font-bold" style={{ color: "var(--text-primary)" }}>
-                            {item.title}
-                          </h3>
-                        </div>
-                        <p className="mt-1.5 pl-6 text-sm leading-7" style={{ color: "var(--text-secondary)" }}>
-                          {item.detail}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div className="grid gap-8 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <div className="font-mono-code text-xs uppercase tracking-widest" style={{ color: "var(--accent)" }}>
-                  {theme === "noir" ? "01 / CURATORIAL FOREWORD" : "01 / CREATOR STATEMENT"}
-                </div>
-                <h2
-                  className="font-display mt-2 text-2xl font-bold sm:text-3xl"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  {CREATOR_PROFILE.statementTitle}
-                </h2>
-                <div className="mt-4 space-y-4 text-sm leading-7 sm:text-base" style={{ color: "var(--text-secondary)" }}>
-                  {CREATOR_PROFILE.statementParagraphs.map((para) => (
-                    <p key={para}>{para}</p>
-                  ))}
-                </div>
-              </div>
-
-              <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7 lg:grid-cols-1">
-                {CREATOR_PROFILE.principles.map((item, idx) => (
-                  <div key={item.title} className="theme-card flex flex-col justify-between p-5">
-                    <div className="flex items-start gap-4">
-                      <span
-                        className="font-mono-code flex h-8 w-8 shrink-0 items-center justify-center text-xs font-bold"
-                        style={{
-                          backgroundColor: "var(--accent-soft)",
-                          color: "var(--accent)",
-                          border: "1px solid var(--accent-border)",
-                          borderRadius: "var(--radius-btn)",
-                        }}
-                      >
-                        0{idx + 1}
-                      </span>
-                      <div>
-                        <h3 className="text-base font-semibold" style={{ color: "var(--text-primary)" }}>
-                          {item.title}
-                        </h3>
-                        <p className="mt-1.5 text-sm leading-6" style={{ color: "var(--text-secondary)" }}>
-                          {item.detail}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
+          <CreatorStatement theme={theme} />
+          <div id="intro-contact" className="mt-10 border-t border-[var(--border-subtle)] pt-8 sm:mt-14 sm:pt-10">
+            <ContactDetails />
+          </div>
         </section>
 
         {/* ============================================================
@@ -231,11 +139,7 @@ export function PortfolioApp() {
                   className="portfolio-section-title font-display"
                   style={{ color: "var(--text-primary)" }}
                 >
-                  {theme === "archive"
-                    ? "创作手记总录"
-                    : theme === "noir"
-                      ? "星空下的数字作品展廊"
-                      : "作品陈列"}
+                  {editionCopy.projectsTitle}
                 </h2>
               </div>
 
@@ -258,91 +162,33 @@ export function PortfolioApp() {
 
             {theme === "archive" ? (
               <div className="archive-notebooks">
-                {filteredProjects.map((project, idx) => (
+                {filteredProjects.map((project) => (
                   <article
                     key={project.id}
                     onClick={() => setSelectedProject(project)}
                     className="theme-card archive-notebook group flex cursor-pointer flex-col p-5 sm:p-7"
                   >
-                    <div className="flex flex-col justify-between">
-                      <div>
-                        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                          <span className="archive-notebook-stamp font-mono-code">
-                            手记 第{CHINESE_ORDINALS[idx] ?? idx + 1}则 · {project.code}
-                          </span>
-                          <span className="font-mono-code text-xs" style={{ color: "var(--text-muted)" }}>
-                            {project.categoryLabel}
-                          </span>
-                        </div>
-                        <div className="archive-notebook-art">
-                          <ProjectVisualPreview project={project} compact />
-                        </div>
-                      </div>
-                      <div className="mt-3 text-xs" style={{ color: "var(--text-muted)" }}>
-                        状态：{project.status} · {project.durationOrScale}
-                      </div>
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+                      <span className="archive-notebook-stamp font-mono-code">手记 · {project.code}</span>
+                      <span className="text-xs text-[var(--text-muted)]">{project.durationOrScale}</span>
                     </div>
+                    <h3 className="archive-notebook-title font-display">{project.title}</h3>
+                    <p className="mt-3 text-sm leading-7 text-[var(--text-secondary)]">{project.whyCreated}</p>
 
-                    <div className="mt-5 flex flex-1 flex-col justify-between">
-                      <div>
-                        <div className="text-xs font-semibold tracking-wider" style={{ color: "var(--accent)" }}>
-                          [{project.categoryLabel}] · {project.subtitle}
-                        </div>
-                        <h3
-                          className="archive-notebook-title font-display"
-                          style={{ color: "var(--text-primary)" }}
-                        >
-                          {project.title}
-                        </h3>
-                        <p className="mt-3 text-sm leading-7" style={{ color: "var(--text-secondary)" }}>
-                          {project.summary}
-                        </p>
-
-                        <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                          <div
-                            className="border-l-2 pl-3 text-xs leading-6"
-                            style={{ borderColor: "var(--accent)", color: "var(--text-secondary)" }}
-                          >
-                            <div className="font-semibold" style={{ color: "var(--text-primary)" }}>
-                              缘起与思考：
-                            </div>
-                            {project.whyCreated}
-                          </div>
-                          <div
-                            className="border-l-2 pl-3 text-xs leading-6"
-                            style={{ borderColor: "var(--border-strong)", color: "var(--text-secondary)" }}
-                          >
-                            <div className="font-semibold" style={{ color: "var(--accent)" }}>
-                              二创/模板批注：
-                            </div>
-                            {project.tapNowAngle}
-                          </div>
-                        </div>
+                    <figure className="mt-5">
+                      <div className="archive-notebook-art">
+                        <ProjectVisualPreview project={project} compact />
                       </div>
+                      <figcaption className="mt-2 text-xs leading-6 text-[var(--text-muted)]">{project.subtitle}</figcaption>
+                    </figure>
 
-                      <div
-                        className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-xs"
-                        style={{ borderColor: "var(--border-subtle)" }}
-                      >
-                        <div className="flex flex-wrap gap-1.5">
-                          {project.toolsOrStack.map((t) => (
-                            <span
-                              key={t}
-                              className="font-mono-code border px-2 py-0.5 text-[11px]"
-                              style={{
-                                borderColor: "var(--border-subtle)",
-                                color: "var(--text-secondary)",
-                              }}
-                            >
-                              {t}
-                            </span>
-                          ))}
-                        </div>
-                        <button type="button" className="inline-flex cursor-pointer items-center gap-1 font-semibold" style={{ color: "var(--accent)" }}>
-                          翻开详录 <ArrowUpRight className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
-                    </div>
+                    <aside className="mt-4 border-l-2 border-[var(--border-strong)] pl-3 text-xs leading-6 text-[var(--text-secondary)]">
+                      <p className="mb-1 font-semibold text-[var(--accent)]">下次想试</p>
+                      <p>{project.tapNowAngle}</p>
+                    </aside>
+                    <button type="button" className="mt-5 inline-flex w-fit cursor-pointer items-center gap-1 border-t border-[var(--border-subtle)] pt-3 text-xs font-semibold text-[var(--accent)]">
+                      翻开详录 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
                   </article>
                 ))}
               </div>
@@ -358,38 +204,17 @@ export function PortfolioApp() {
                       <ProjectVisualPreview project={project} compact />
                     </div>
 
-                    <div className="mt-5 flex flex-1 flex-col">
-                      <h3
-                        className="font-display text-xl font-bold leading-snug transition-colors group-hover:text-[var(--accent)]"
-                        style={{ color: "var(--text-primary)" }}
-                      >
+                    <div className="gallery-exhibit-label">
+                      <p className="font-mono-code text-[11px] text-[var(--text-muted)]">
+                        {project.code} · {project.categoryLabel} · {project.durationOrScale}
+                      </p>
+                      <h3 className="font-display mt-1 text-xl font-semibold leading-snug text-[var(--text-primary)]">
                         {project.title}
                       </h3>
-                      <p className="mt-1 font-mono-code text-[11px]" style={{ color: "var(--text-muted)" }}>
-                        {project.categoryLabel} · {project.durationOrScale} · {project.status}
-                      </p>
-
-                      <p className="mt-3 text-sm leading-7" style={{ color: "var(--text-secondary)" }}>
-                        {project.summary}
-                      </p>
-
-                      <div className="mt-3 text-xs leading-6 text-[var(--text-secondary)]">
-                        <span className="font-semibold" style={{ color: "var(--accent)" }}>
-                          策展短评（为何而作）：
-                        </span>
-                        {project.whyCreated}
-                      </div>
-
-                      <div
-                        className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-6 text-xs"
-                      >
-                        <span className="font-mono-code text-[11px]" style={{ color: "var(--text-muted)" }}>
-                          {project.toolsOrStack.slice(0, 3).join(" / ")}
-                        </span>
-                        <button type="button" className="inline-flex shrink-0 cursor-pointer items-center gap-1 font-semibold" style={{ color: "var(--accent)" }}>
-                          进入展品档案 <ArrowUpRight className="h-3.5 w-3.5" />
-                        </button>
-                      </div>
+                      <p className="mt-2 text-sm leading-7 text-[var(--text-secondary)]">{project.exhibitCaption}</p>
+                      <button type="button" className="mt-4 inline-flex cursor-pointer items-center gap-1 text-xs font-medium text-[var(--accent)]">
+                        查看展品 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
                     </div>
                   </article>
                 ))}
@@ -436,9 +261,9 @@ export function PortfolioApp() {
                         }}
                       >
                         <span className="font-semibold" style={{ color: "var(--text-primary)" }}>
-                          为什么做：
+                          制作细节
                         </span>
-                        <span className="line-clamp-2">{project.whyCreated}</span>
+                        <p className="mt-1">{project.keyHighlights[0]}</p>
                       </div>
 
                       <div
@@ -487,14 +312,11 @@ export function PortfolioApp() {
                 className="portfolio-section-title font-display"
                 style={{ color: "var(--text-primary)" }}
               >
-                灵感与创作笔记
+                {editionCopy.inspirationsTitle}
               </h2>
-              <p className="mt-2 max-w-2xl text-sm leading-6" style={{ color: "var(--text-secondary)" }}>
-                记录做这个网站与日常刷 IG / TikTok / X 时积攒的判断：它为什么能传播、哪里打动了我、以及怎样转化成别人也能用的玩法。
-              </p>
           </div>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
+          <div className="edition-inspirations mt-10 grid gap-6 md:grid-cols-2">
             {WEBSITE_INSPIRATIONS.map((entry, idx) => (
               <article
                 key={entry.id}
@@ -530,14 +352,14 @@ export function PortfolioApp() {
 
                 <div className="mt-4 space-y-3 text-sm leading-7">
                   <div>
-                    <span className="font-semibold" style={{ color: "var(--text-primary)" }}>
-                      我看到了什么：
+                    <span className="mr-2 font-semibold" style={{ color: "var(--text-primary)" }}>
+                      {editionCopy.inspirationLabels[0]}
                     </span>
                     <span style={{ color: "var(--text-secondary)" }}>{entry.whatInspiredMe}</span>
                   </div>
                   <div>
-                    <span className="font-semibold" style={{ color: "var(--accent)" }}>
-                      为什么它能吸引人/成立：
+                    <span className="mr-2 font-semibold" style={{ color: "var(--accent)" }}>
+                      {editionCopy.inspirationLabels[1]}
                     </span>
                     <span style={{ color: "var(--text-secondary)" }}>{entry.whyItSpread}</span>
                   </div>
@@ -550,8 +372,8 @@ export function PortfolioApp() {
                       borderRadius: "var(--radius-btn)",
                     }}
                   >
-                    <span className="font-semibold" style={{ color: "var(--text-primary)" }}>
-                      如何落地 / 用 TapNow 改得更有意思：
+                    <span className="mr-2 font-semibold" style={{ color: "var(--text-primary)" }}>
+                      {editionCopy.inspirationLabels[2]}
                     </span>
                     {entry.howToRemixWithTapNow}
                   </div>
@@ -589,79 +411,7 @@ export function PortfolioApp() {
           }}
         >
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
-            <div className="grid gap-8 md:grid-cols-12">
-              <div className="md:col-span-6">
-                <h2
-                  className="font-display mt-2 text-2xl font-bold"
-                  style={{ color: "var(--text-primary)" }}
-                >
-                  期待和 TapNow 团队聊一聊
-                </h2>
-                <p className="mt-3 max-w-xl text-sm leading-7" style={{ color: "var(--text-secondary)" }}>
-                  如果你对我的视频、小程序、启动器或工作流研究感兴趣，欢迎联系我聊聊。
-                </p>
-                <p className="mt-2 text-xs" style={{ color: "var(--text-muted)" }}>
-                  {CREATOR_PROFILE.contact.availability}
-                </p>
-              </div>
-
-              <div className="grid gap-3 sm:grid-cols-2 md:col-span-6">
-                <div
-                  className="flex items-center gap-3 border p-3.5 text-sm"
-                  style={{
-                    backgroundColor: "var(--bg-surface-2)",
-                    borderColor: "var(--border-subtle)",
-                    borderRadius: "var(--radius-card)",
-                  }}
-                >
-                  <Mail className="h-4 w-4 shrink-0" style={{ color: "var(--accent)" }} />
-                  <div className="min-w-0">
-                    <div className="text-[11px]" style={{ color: "var(--text-muted)" }}>
-                      个人邮箱
-                    </div>
-                    <a href={`mailto:${CREATOR_PROFILE.contact.email}`} className="font-mono-code break-all font-medium hover:underline" style={{ color: "var(--text-primary)" }}>
-                      {CREATOR_PROFILE.contact.email}
-                    </a>
-                  </div>
-                </div>
-
-                <div
-                  className="flex items-center gap-3 border p-3.5 text-sm"
-                  style={{
-                    backgroundColor: "var(--bg-surface-2)",
-                    borderColor: "var(--border-subtle)",
-                    borderRadius: "var(--radius-card)",
-                  }}
-                >
-                  <MessageSquare className="h-4 w-4 shrink-0" style={{ color: "var(--accent)" }} />
-                  <div className="min-w-0">
-                    <div className="text-[11px]" style={{ color: "var(--text-muted)" }}>
-                      微信联系
-                    </div>
-                    <div className="font-mono-code truncate font-medium" style={{ color: "var(--text-primary)" }}>
-                      {CREATOR_PROFILE.contact.wechat}
-                    </div>
-                  </div>
-                </div>
-
-                <div
-                  className="flex items-center gap-3 border p-3.5 text-sm sm:col-span-2"
-                  style={{
-                    backgroundColor: "var(--bg-surface-2)",
-                    borderColor: "var(--border-subtle)",
-                    borderRadius: "var(--radius-card)",
-                  }}
-                >
-                  <AtSign className="h-4 w-4 shrink-0" style={{ color: "var(--accent)" }} />
-                  <div className="min-w-0">
-                    <div className="text-[11px]" style={{ color: "var(--text-muted)" }}>常用平台</div>
-                    <div className="font-medium" style={{ color: "var(--text-primary)" }}>
-                      {CREATOR_PROFILE.contact.socialHandle}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <ContactDetails />
 
             <div
               className="mt-10 flex flex-col items-start justify-between gap-3 border-t pt-6 text-xs sm:flex-row sm:items-center"

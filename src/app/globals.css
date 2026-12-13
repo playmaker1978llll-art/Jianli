@@ -159,6 +159,53 @@ body {
   font-size: clamp(1.45rem, 4.7cqi, 2.15rem);
 }
 
+.contact-card {
+  --contact-face: var(--bg-surface-2);
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 5rem;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: linear-gradient(122deg, color-mix(in srgb, var(--contact-face) 93%, var(--accent)), var(--contact-face) 64%);
+}
+
+.contact-card-metal {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.contact-card-metal .reflective-card__canvas {
+  opacity: 0.60;
+}
+
+.contact-card-metal::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--contact-face) 86%, transparent), color-mix(in srgb, var(--contact-face) 23%, transparent));
+  pointer-events: none;
+  content: "";
+}
+
+.contact-card-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem;
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+.contact-card-content a {
+  pointer-events: auto;
+}
+
 .project-filters {
   display: flex;
   flex-wrap: wrap;
@@ -1203,26 +1250,11 @@ html:has(.portfolio-entry) .portfolio-top {
   cursor: pointer;
 }
 
-.portfolio-entry-label {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  padding: 0.7rem 1.15rem;
-  border: 1px solid #fff0ca8c;
-  background: #1c1519b8;
-  color: #fff0ca;
-  backdrop-filter: blur(10px);
-  font-size: 0.8125rem;
-  letter-spacing: 0.1em;
+[data-theme="archive"] .portfolio-entry .specular-button {
+  background-color: color-mix(in srgb, var(--sb-tint) calc(var(--sb-tint-opacity) * 100%), rgb(45 31 24 / 92%));
 }
 
-.portfolio-entry:hover .portfolio-entry-label,
-.portfolio-entry:focus-visible .portfolio-entry-label {
-  background: #fff0ca;
-  color: #211611;
-}
-
-.portfolio-entry[data-revealing="true"] .portfolio-entry-label {
+.portfolio-entry[data-revealing="true"] .specular-button {
   visibility: hidden;
 }
 

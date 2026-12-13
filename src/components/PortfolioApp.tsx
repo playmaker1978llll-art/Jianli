@@ -23,6 +23,7 @@ import { IntroCurtain } from "./IntroCurtain";
 import { ProjectVisualPreview } from "./ProjectVisualPreview";
 import { ProjectModal } from "./ProjectModal";
 import { SectionReveal } from "./SectionReveal";
+import { PortfolioEntry } from "./PortfolioEntry";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -97,20 +98,7 @@ export function PortfolioApp() {
   return (
     <div id="top" className="portfolio-top relative min-h-screen">
       <ThemeBackdrop />
-      {!hasEntered && (
-        <button
-          type="button"
-          className="portfolio-entry"
-          onClick={enter}
-          aria-label="进入个人作品集"
-          data-revealing={isRevealing}
-        >
-          <span className="portfolio-entry-label">
-            进入作品集
-            <ArrowDown size={15} aria-hidden="true" />
-          </span>
-        </button>
-      )}
+      {!hasEntered && <PortfolioEntry onEnter={enter} isRevealing={isRevealing} />}
 
       <div className="portfolio-content relative z-10" inert={!hasEntered} data-entered={hasEntered} data-revealing={isRevealing}>
         {isRevealing && <IntroCurtain />}

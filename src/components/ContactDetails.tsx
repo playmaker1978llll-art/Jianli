@@ -1,5 +1,6 @@
 import { AtSign, Mail, MessageSquare } from "lucide-react";
 import { CREATOR_PROFILE } from "@/data/portfolio";
+import { ContactCard } from "./ContactCard";
 import { SectionReveal } from "./SectionReveal";
 
 export function ContactDetails() {
@@ -23,14 +24,7 @@ export function ContactDetails() {
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 md:col-span-6">
-        <div
-          className="flex items-center gap-3 border p-3.5 text-sm"
-          style={{
-            backgroundColor: "var(--bg-surface-2)",
-            borderColor: "var(--border-subtle)",
-            borderRadius: "var(--radius-card)",
-          }}
-        >
+        <ContactCard>
           <Mail className="h-4 w-4 shrink-0" style={{ color: "var(--accent)" }} />
           <div className="min-w-0">
             <div className="text-[11px]" style={{ color: "var(--text-muted)" }}>
@@ -40,16 +34,9 @@ export function ContactDetails() {
               {CREATOR_PROFILE.contact.email}
             </a>
           </div>
-        </div>
+        </ContactCard>
 
-        <div
-          className="flex items-center gap-3 border p-3.5 text-sm"
-          style={{
-            backgroundColor: "var(--bg-surface-2)",
-            borderColor: "var(--border-subtle)",
-            borderRadius: "var(--radius-card)",
-          }}
-        >
+        <ContactCard>
           <MessageSquare className="h-4 w-4 shrink-0" style={{ color: "var(--accent)" }} />
           <div className="min-w-0">
             <div className="text-[11px]" style={{ color: "var(--text-muted)" }}>
@@ -59,16 +46,9 @@ export function ContactDetails() {
               {CREATOR_PROFILE.contact.wechat}
             </div>
           </div>
-        </div>
+        </ContactCard>
 
-        <div
-          className="flex items-center gap-3 border p-3.5 text-sm sm:col-span-2"
-          style={{
-            backgroundColor: "var(--bg-surface-2)",
-            borderColor: "var(--border-subtle)",
-            borderRadius: "var(--radius-card)",
-          }}
-        >
+        <ContactCard className="sm:col-span-2">
           <AtSign className="h-4 w-4 shrink-0" style={{ color: "var(--accent)" }} />
           <div className="min-w-0">
             <div className="text-[11px]" style={{ color: "var(--text-muted)" }}>常用平台</div>
@@ -76,7 +56,7 @@ export function ContactDetails() {
               {CREATOR_PROFILE.contact.socialHandle}
             </div>
           </div>
-        </div>
+        </ContactCard>
       </div>
     </div>
   );

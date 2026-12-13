@@ -877,6 +877,32 @@ body {
   }
 }
 
+[data-theme="noir"] #inspirations {
+  position: relative;
+  isolation: isolate;
+  padding-inline: clamp(1.5rem, 4vw, 3rem);
+}
+
+.noir-notes-backplate {
+  position: absolute;
+  z-index: -1;
+  inset: 1.15rem clamp(0.5rem, 1.6vw, 1rem);
+  overflow: clip;
+  border: 1px solid rgb(202 197 215 / 17%);
+  border-radius: 0.9rem;
+  background: rgb(16 14 22 / 82%);
+  box-shadow: 0 22px 58px -32px #000;
+  pointer-events: none;
+}
+
+.noir-notes-reflection {
+  position: sticky;
+  top: var(--nav-height);
+  height: clamp(17rem, 65svh, 34rem);
+  opacity: 0.32;
+  mask-image: radial-gradient(ellipse 82% 72% at 92% 28%, black, transparent 88%);
+}
+
 [data-theme="noir"] .edition-inspirations {
   grid-template-columns: minmax(0, 1fr);
   max-width: 45rem;

@@ -18,6 +18,7 @@ import { ContactDetails } from "./ContactDetails";
 import { CreatorStatement } from "./CreatorStatement";
 import DepthText from "./DepthText";
 import { NoirExhibition } from "./NoirExhibition";
+import { NoirNotesBackplate } from "./NoirNotesBackplate";
 import { ThemeBackdrop } from "./ThemeBackdrop";
 import { IntroCurtain } from "./IntroCurtain";
 import { ProjectVisualPreview } from "./ProjectVisualPreview";
@@ -313,6 +314,7 @@ export function PortfolioApp() {
             03 / WEBSITE INSPIRATIONS & PLAYBOOK SECTION
            ============================================================ */}
         <section id="inspirations" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
+          {theme === "noir" && <NoirNotesBackplate />}
           <SectionReveal title={editionCopy.inspirationsDisplayTitle}>
             <h2 className="portfolio-section-title font-display">
               {editionCopy.inspirationsTitle}

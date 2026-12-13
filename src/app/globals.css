@@ -188,8 +188,48 @@ body {
   overflow: visible;
 }
 
-[data-theme="archive"] .creator-profile-border.border-glow-card {
-  background-image: repeating-linear-gradient(transparent 0 31px, rgb(104 69 35 / 7%) 31px 32px);
+.creator-notebook {
+  --page-margin: clamp(1.25rem, 4vw, 3.4rem);
+  --binding-width: clamp(0.7rem, 2.2vw, 1.65rem);
+  position: relative;
+  border: 1px solid #cdbfa6;
+  border-radius: 3px 8px 8px 3px;
+  background:
+    linear-gradient(90deg, rgb(109 79 49 / 9%), transparent 3rem),
+    repeating-linear-gradient(transparent 0 31px, rgb(104 69 35 / 9%) 31px 32px),
+    var(--bg-surface);
+  box-shadow:
+    3px 4px 0 -1px #f8f1e2,
+    3px 4px 0 0 #cdbfa6,
+    6px 8px 0 -2px #eee3ce,
+    6px 8px 0 -1px #cdbfa6,
+    0 16px 28px -18px rgb(78 49 28 / 34%);
+}
+
+.creator-notebook::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: var(--page-margin);
+  width: 4px;
+  border-inline: 1px solid rgb(139 38 29 / 24%);
+  pointer-events: none;
+}
+
+.creator-notebook::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: var(--binding-width);
+  background:
+    radial-gradient(circle at 50% 50%, #8c795f 0 1px, #cfbda3 1.5px 2.5px, transparent 3px)
+    center top / 100% 3.75rem repeat-y;
+  pointer-events: none;
+}
+
+.creator-notebook .creator-profile-panel {
+  padding-inline-start: calc(var(--page-margin) + 1rem);
 }
 
 @media (min-width: 40rem) {

@@ -9,11 +9,6 @@ const finishes = {
     glowColor: "356 81 59",
     colors: ["#e11d2e", "#98362f", "#cf6957"],
   },
-  archive: {
-    backgroundColor: "#fbf7ed",
-    glowColor: "24 48 47",
-    colors: ["#8b261d", "#b57849", "#d5ac72"],
-  },
   noir: {
     backgroundColor: "rgb(16 16 19 / 93%)",
     glowColor: "35 63 71",
@@ -26,7 +21,7 @@ export function CreatorProfileBorder({ theme, children }) {
   const [animatedTheme, setAnimatedTheme] = useState(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (theme === "archive" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
@@ -37,6 +32,12 @@ export function CreatorProfileBorder({ theme, children }) {
     observer.observe(frame.current);
     return () => observer.disconnect();
   }, [theme]);
+
+  const panel = <div className="creator-intro-layout creator-profile-panel">{children}</div>;
+
+  if (theme === "archive") {
+    return <div className="creator-notebook">{panel}</div>;
+  }
 
   return (
     <div ref={frame} className="creator-profile-frame">
@@ -51,9 +52,7 @@ export function CreatorProfileBorder({ theme, children }) {
         animated={animatedTheme === theme}
         {...finishes[theme]}
       >
-        <div className="creator-intro-layout creator-profile-panel">
-          {children}
-        </div>
+        {panel}
       </BorderGlow>
     </div>
   );

@@ -16,6 +16,7 @@ const reflectionClip = publicAsset("/videos/reflection.mp4");
 export function ContactCard({ children, className = "" }) {
   const { theme } = useTheme();
   const finish = finishes[theme];
+  const respondsToPointer = theme !== "noir";
   const frame = useRef(null);
   const [nearViewport, setNearViewport] = useState(false);
   const [isReflecting, setIsReflecting] = useState(false);
@@ -35,7 +36,7 @@ export function ContactCard({ children, className = "" }) {
       ref={frame}
       className={`contact-card ${className}`.trim()}
       onPointerEnter={(event) => {
-        if (event.pointerType !== "touch" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (respondsToPointer && event.pointerType !== "touch" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
           setIsReflecting(true);
         }
       }}
@@ -49,13 +50,14 @@ export function ContactCard({ children, className = "" }) {
             radius={finish.radius}
             theme={finish.material}
             tint={finish.tint}
-            videoSrc={isReflecting ? reflectionClip : undefined}
+            videoSrc={respondsToPointer && isReflecting ? reflectionClip : undefined}
             webcam={false}
             metalness={1}
             roughness={0.3}
             blurStrength={6}
             shine={1}
             glare={0.5}
+            enableTilt={respondsToPointer}
             tiltStrength={2}
             intro={false}
             style={{ "--rc-base": "transparent", "--rc-shadow": "none" }}

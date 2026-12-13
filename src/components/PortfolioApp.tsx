@@ -22,6 +22,7 @@ import { ThemeBackdrop } from "./ThemeBackdrop";
 import { IntroCurtain } from "./IntroCurtain";
 import { ProjectVisualPreview } from "./ProjectVisualPreview";
 import { ProjectModal } from "./ProjectModal";
+import { SectionReveal } from "./SectionReveal";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -111,39 +112,43 @@ export function PortfolioApp() {
         </button>
       )}
 
-      <div className="relative z-10" inert={!hasEntered} data-revealing={isRevealing}>
+      <div className="portfolio-content relative z-10" inert={!hasEntered} data-entered={hasEntered} data-revealing={isRevealing}>
         {isRevealing && <IntroCurtain />}
         <Navbar />
 
         <section className={hasEntered ? "portfolio-hero" : "portfolio-hero portfolio-hero-preview"}>
           <div className="portfolio-hero-art" aria-hidden="true" />
-          <div className="portfolio-hero-title">
+          <div className="portfolio-hero-title" key={theme}>
             <p className="portfolio-hero-categories">
               {theme === "crimson" ? "AI 视频 · 小程序 · 软件与网站" : theme === "archive" ? "复盘手记" : "暗夜画廊"}
             </p>
             <h1 ref={heroHeading} tabIndex={-1}>
-              <DepthText
-                key={hasEntered ? "entered" : "preview"}
-                text="个人作品集"
-                layers={34}
-                depth={2.4}
-                depthColor="#3b82f6"
-                gradientDepth={false}
-                hoverPush={0.5}
-                float={false}
-                tilt={7.5}
-                pointerTracking={hasEntered}
-                smoothing={0.14}
-                perspective={900}
-                autoOrbit={hasEntered}
-                orbitSpeed={0.35}
-                fontSize="clamp(3rem, 12vw, 7rem)"
-                fontWeight={900}
-                shadow
-                outline={false}
-                intro={hasEntered}
-                faceColor="currentColor"
-              />
+              <span className="portfolio-heading-mask">
+                <span className="portfolio-heading-motion">
+                  <DepthText
+                    key={hasEntered ? "entered" : "preview"}
+                    text="个人作品集"
+                    layers={34}
+                    depth={2.4}
+                    depthColor="#3b82f6"
+                    gradientDepth={false}
+                    hoverPush={0.5}
+                    float={false}
+                    tilt={7.5}
+                    pointerTracking={hasEntered}
+                    smoothing={0.14}
+                    perspective={900}
+                    autoOrbit={hasEntered}
+                    orbitSpeed={0.35}
+                    fontSize="clamp(3rem, 12vw, 7rem)"
+                    fontWeight={900}
+                    shadow
+                    outline={false}
+                    intro={hasEntered}
+                    faceColor="currentColor"
+                  />
+                </span>
+              </span>
             </h1>
             <p className="portfolio-hero-caption">{editionCopy.heroCaption}</p>
           </div>
@@ -186,14 +191,14 @@ export function PortfolioApp() {
             >
               <div className="mx-auto max-w-6xl px-4 sm:px-6">
                 <div className="projects-heading">
-                  <div>
+                  <SectionReveal title={editionCopy.projectsDisplayTitle}>
                     <h2
                       className="portfolio-section-title font-display"
                       style={{ color: "var(--text-primary)" }}
                     >
                       {editionCopy.projectsTitle}
                     </h2>
-                  </div>
+                  </SectionReveal>
 
                   {projectFilters}
                 </div>
@@ -320,14 +325,11 @@ export function PortfolioApp() {
             03 / WEBSITE INSPIRATIONS & PLAYBOOK SECTION
            ============================================================ */}
         <section id="inspirations" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-          <div>
-              <h2
-                className="portfolio-section-title font-display"
-                style={{ color: "var(--text-primary)" }}
-              >
-                {editionCopy.inspirationsTitle}
-              </h2>
-          </div>
+          <SectionReveal title={editionCopy.inspirationsDisplayTitle}>
+            <h2 className="portfolio-section-title font-display">
+              {editionCopy.inspirationsTitle}
+            </h2>
+          </SectionReveal>
 
           <div className="edition-inspirations mt-10 grid gap-6 md:grid-cols-2">
             {WEBSITE_INSPIRATIONS.map((entry, idx) => (

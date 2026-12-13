@@ -110,8 +110,11 @@ export const EDITION_COPY = {
     heroCaption: "AI 短片、独立开发与社区项目。每件作品都有一份制作拆解。",
     projectLink: "查看项目",
     projectsTitle: "项目陈列",
+    projectsDisplayTitle: "Selected Work",
     statementLink: "创作者档案",
+    statementDisplayTitle: "Behind the Work",
     inspirationsTitle: "选题与制作拆解",
+    inspirationsDisplayTitle: "Creative Process",
     inspirationsLink: "选题拆解",
     inspirationLabels: ["参考", "吸引力", "可复刻的做法"],
   },
@@ -119,8 +122,11 @@ export const EDITION_COPY = {
     heroCaption: "这几本手记，记着我为什么动手，还有每一版试到了哪儿。",
     projectLink: "翻看手记",
     projectsTitle: "摊在草地上的手记",
+    projectsDisplayTitle: "Project Notes",
     statementLink: "手记序言",
+    statementDisplayTitle: "Field Journal",
     inspirationsTitle: "留在页边的笔记",
+    inspirationsDisplayTitle: "In the Margins",
     inspirationsLink: "页边笔记",
     inspirationLabels: ["当时看见的", "我记下来的原因", "下回可以这样试"],
   },
@@ -128,8 +134,11 @@ export const EDITION_COPY = {
     heroCaption: "星空下陈列着三支短片和几件日常工具。可以从任何一件作品看起。",
     projectLink: "进入展厅",
     projectsTitle: "星空展厅",
+    projectsDisplayTitle: "The Gallery",
     statementLink: "策展人手札",
+    statementDisplayTitle: "Curator’s Note",
     inspirationsTitle: "展览附记",
+    inspirationsDisplayTitle: "Exhibit Notes",
     inspirationsLink: "展览附记",
     inspirationLabels: ["参考作品", "观看线索", "延伸玩法"],
   },
@@ -137,8 +146,11 @@ export const EDITION_COPY = {
   heroCaption: string;
   projectLink: string;
   projectsTitle: string;
+  projectsDisplayTitle: string;
   statementLink: string;
+  statementDisplayTitle: string;
   inspirationsTitle: string;
+  inspirationsDisplayTitle: string;
   inspirationsLink: string;
   inspirationLabels: [string, string, string];
 }>;

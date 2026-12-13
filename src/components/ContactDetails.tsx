@@ -1,23 +1,25 @@
 import { AtSign, Mail, MessageSquare } from "lucide-react";
 import { CREATOR_PROFILE } from "@/data/portfolio";
-
+import { SectionReveal } from "./SectionReveal";
 
 export function ContactDetails() {
   return (
     <div className="grid gap-8 md:grid-cols-12">
       <div className="md:col-span-6">
-        <h2
-          className="font-display mt-2 text-2xl font-bold"
-          style={{ color: "var(--text-primary)" }}
-        >
-          期待和 TapNow 团队聊一聊
-        </h2>
-        <p className="mt-3 max-w-xl text-sm leading-7" style={{ color: "var(--text-secondary)" }}>
-          如果你对我的视频、小程序、启动器或工作流研究感兴趣，欢迎联系我聊聊。
-        </p>
-        <p className="mt-2 text-xs" style={{ color: "var(--text-muted)" }}>
-          {CREATOR_PROFILE.contact.availability}
-        </p>
+        <SectionReveal title="Contact">
+          <h2
+            className="font-display mt-2 text-2xl font-bold"
+            style={{ color: "var(--text-primary)" }}
+          >
+            期待和 TapNow 团队聊一聊
+          </h2>
+          <p className="mt-3 max-w-xl text-sm leading-7" style={{ color: "var(--text-secondary)" }}>
+            如果你对我的视频、小程序、启动器或工作流研究感兴趣，欢迎联系我聊聊。
+          </p>
+          <p className="mt-2 text-xs" style={{ color: "var(--text-muted)" }}>
+            {CREATOR_PROFILE.contact.availability}
+          </p>
+        </SectionReveal>
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2 md:col-span-6">

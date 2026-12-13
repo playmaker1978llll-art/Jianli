@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { publicAsset } from "@/app/public-asset";
 import { EDITION_COPY, type PortfolioProject } from "@/data/portfolio";
 import { ProjectVisualPreview } from "./ProjectVisualPreview";
+import { SectionReveal } from "./SectionReveal";
 
 type Frame = "arch" | "circle" | "portal" | "wide";
 type OpenProject = (project: PortfolioProject) => void;
@@ -78,8 +79,10 @@ export function NoirExhibition({
       <div className="noir-room-opening">
         <div className="noir-room-inner noir-opening-layout">
           <div className="noir-opening-copy">
-            <h2 className="noir-room-title font-display">{EDITION_COPY.noir.projectsTitle}</h2>
-            <p>这里展出我做过的 AI 短片、社区网站和日常工具。点开展品，可以看原片或体验方式。</p>
+            <SectionReveal title={EDITION_COPY.noir.projectsDisplayTitle}>
+              <h2 className="noir-room-title font-display">{EDITION_COPY.noir.projectsTitle}</h2>
+              <p className="noir-room-description">这里展出我做过的 AI 短片、社区网站和日常工具。点开展品，可以看原片或体验方式。</p>
+            </SectionReveal>
             {filters}
           </div>
           <div className="noir-opening-works">
@@ -117,8 +120,10 @@ export function NoirExhibition({
               ))}
             </div>
             <div className="noir-workbench-copy">
-              <h2 className="noir-room-title font-display">屏幕里的小空间</h2>
-              <p>一个网站留给社区里的讨论，一个小程序留给对自己好奇的人。</p>
+              <SectionReveal title="Small Worlds">
+                <h2 className="noir-room-title font-display">屏幕里的小空间</h2>
+                <p className="noir-room-description">一个网站留给社区里的讨论，一个小程序留给对自己好奇的人。</p>
+              </SectionReveal>
             </div>
           </div>
         </div>
@@ -137,7 +142,9 @@ export function NoirExhibition({
       {showFullExhibition && (
         <div className="noir-gallery-interlude">
           <div className="noir-interlude-copy">
-            <p className="noir-room-title font-display">作品的灵感从哪儿来？</p>
+            <SectionReveal title="The Backstory">
+              <p className="noir-room-title font-display">作品的灵感从哪儿来？</p>
+            </SectionReveal>
             <a href="#inspirations">阅读展览附记 <ArrowDown size={15} aria-hidden="true" /></a>
           </div>
         </div>

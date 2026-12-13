@@ -171,24 +171,47 @@ body {
 
 .creator-profile-panel {
   padding: clamp(1.1rem, 4vw, 3.75rem);
-  border-block: 1px solid var(--border-subtle);
-  background: color-mix(in srgb, var(--bg-surface) 96%, transparent);
 }
 
-[data-theme="crimson"] .creator-profile-panel {
-  border-top: 3px solid var(--accent);
+.creator-profile-frame {
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  overflow-x: clip;
 }
 
-[data-theme="archive"] .creator-profile-panel {
-  background:
-    repeating-linear-gradient(transparent 0 31px, rgb(104 69 35 / 7%) 31px 32px),
-    var(--bg-surface);
+.creator-profile-border.border-glow-card {
+  border-color: color-mix(in srgb, var(--accent) 30%, var(--border-subtle));
 }
 
-[data-theme="noir"] .creator-profile-panel {
-  border: 1px solid var(--border-subtle);
-  border-radius: 12px;
-  background: var(--bg-surface);
+.creator-profile-border.border-glow-card > .border-glow-inner {
+  min-width: 0;
+  overflow: visible;
+}
+
+[data-theme="archive"] .creator-profile-border.border-glow-card {
+  background-image: repeating-linear-gradient(transparent 0 31px, rgb(104 69 35 / 7%) 31px 32px);
+}
+
+@media (min-width: 40rem) {
+  .creator-profile-frame {
+    margin-inline: -1.5rem;
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 79rem) {
+  .creator-profile-frame {
+    margin-inline: -3.25rem;
+    padding-inline: 3.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creator-profile-border.border-glow-card::before,
+  .creator-profile-border.border-glow-card::after,
+  .creator-profile-border.border-glow-card > .edge-light {
+    transition: none;
+  }
 }
 
 .creator-profile-label,

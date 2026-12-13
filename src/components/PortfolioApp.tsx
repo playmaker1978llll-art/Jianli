@@ -19,6 +19,7 @@ import { Navbar } from "./Navbar";
 import { ContactDetails } from "./ContactDetails";
 import { CreatorLanyard } from "./CreatorLanyard";
 import { CreatorPhilosophy } from "./CreatorPhilosophy";
+import { CreatorProfileBorder } from "./CreatorProfileBorder";
 import { CreatorStatement } from "./CreatorStatement";
 import DepthText from "./DepthText";
 import { NoirExhibition } from "./NoirExhibition";
@@ -82,7 +83,7 @@ export function PortfolioApp() {
 
   const introduction = (
     <section id="statement" aria-labelledby="creator-about-heading" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
-      <div className="creator-intro-layout creator-profile-panel">
+      <CreatorProfileBorder theme={theme}>
         <div className="creator-profile-copy">
           <div className="creator-profile-identity">
             <p lang="en" className="creator-profile-label">ABOUT ME</p>
@@ -114,7 +115,7 @@ export function PortfolioApp() {
             </dl>
           </div>
         </div>
-      </div>
+      </CreatorProfileBorder>
       <div className="mt-10 sm:mt-14">
         <CreatorStatement theme={theme} />
       </div>

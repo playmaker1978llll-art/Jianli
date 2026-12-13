@@ -159,6 +159,80 @@ body {
   font-size: clamp(1.45rem, 4.7cqi, 2.15rem);
 }
 
+.creator-intro-layout {
+  display: grid;
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 3.75rem);
+}
+
+.creator-intro-layout > * {
+  min-width: 0;
+}
+
+.creator-lanyard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  width: min(100%, 23rem);
+  aspect-ratio: 4 / 5;
+  justify-self: center;
+  border-top: 1px solid var(--border-subtle);
+  background: radial-gradient(ellipse at 50% 55%, color-mix(in srgb, var(--bg-surface-2) 80%, transparent), transparent 71%);
+}
+
+.creator-lanyard-scene {
+  position: absolute;
+  inset: 0;
+}
+
+.creator-lanyard-still {
+  position: absolute;
+  top: 27%;
+  left: 50%;
+  display: grid;
+  width: 53%;
+  aspect-ratio: 1.6 / 2.25;
+  place-items: center;
+  padding: 0.55rem;
+  border-radius: 0.4rem;
+  background: #ddd5c7;
+  box-shadow: 0 18px 32px -13px rgb(0 0 0 / 52%);
+  transform: translateX(-50%) rotate(-4deg);
+}
+
+.creator-lanyard-still::before {
+  position: absolute;
+  bottom: 100%;
+  left: calc(50% - 0.22rem);
+  width: 0.44rem;
+  height: 9rem;
+  border-inline: 1px solid #7d89a6;
+  background: #30364b;
+  content: "";
+}
+
+.creator-lanyard-still img {
+  width: 100%;
+  height: auto;
+  border-radius: 0.16rem;
+}
+
+.creator-lanyard:has(.lanyard-canvas) .creator-lanyard-still {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (min-width: 56rem) {
+  .creator-intro-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, 34%);
+  }
+
+  .creator-intro-layout .creator-statement-noir {
+    margin-inline: 0;
+    text-align: left;
+  }
+}
+
 .contact-card {
   --contact-face: var(--bg-surface-2);
   position: relative;

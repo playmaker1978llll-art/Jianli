@@ -15,6 +15,7 @@ import {
 import { useTheme } from "./ThemeContext";
 import { Navbar } from "./Navbar";
 import { ContactDetails } from "./ContactDetails";
+import { CreatorLanyard } from "./CreatorLanyard";
 import { CreatorStatement } from "./CreatorStatement";
 import DepthText from "./DepthText";
 import { NoirExhibition } from "./NoirExhibition";
@@ -71,7 +72,10 @@ export function PortfolioApp() {
 
   const introduction = (
     <section id="statement" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-      <CreatorStatement theme={theme} />
+      <div className="creator-intro-layout">
+        <CreatorStatement theme={theme} />
+        <CreatorLanyard />
+      </div>
       <div id="intro-contact" className="mt-10 border-t border-[var(--border-subtle)] pt-8 sm:mt-14 sm:pt-10">
         <ContactDetails />
       </div>

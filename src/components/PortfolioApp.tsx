@@ -16,6 +16,7 @@ import { usePortfolioEntry } from "./usePortfolioEntry";
 import { Navbar } from "./Navbar";
 import { ContactDetails } from "./ContactDetails";
 import { CreatorStatement } from "./CreatorStatement";
+import DepthText from "./DepthText";
 import { NoirExhibition } from "./NoirExhibition";
 import { ThemeBackdrop } from "./ThemeBackdrop";
 import { IntroCurtain } from "./IntroCurtain";
@@ -114,24 +115,45 @@ export function PortfolioApp() {
         <Navbar hero={hero} />
 
         <section ref={hero} className={hasEntered ? "portfolio-hero" : "portfolio-hero portfolio-hero-preview"}>
-          <div className="portfolio-hero-spread">
-            <div className="portfolio-hero-title">
-              <p className="portfolio-hero-categories">星空画廊</p>
-              <h1 ref={heroHeading} tabIndex={-1}>个人<span>作品集</span></h1>
-              <p className="portfolio-hero-caption">{GALLERY_COPY.heroCaption}</p>
-              <a href="#projects" className="portfolio-hero-link">
-                {GALLERY_COPY.projectLink}
-                <ArrowDown size={14} aria-hidden="true" />
-              </a>
-            </div>
-            <Image
-              className="portfolio-hero-art"
-              src={publicAsset(GALLERY_ARTWORK.src)}
-              alt={GALLERY_ARTWORK.alt}
-              width={GALLERY_ARTWORK.width}
-              height={GALLERY_ARTWORK.height}
-              priority
-            />
+          <Image
+            className="portfolio-hero-art"
+            src={publicAsset(GALLERY_ARTWORK.src)}
+            alt={GALLERY_ARTWORK.alt}
+            width={GALLERY_ARTWORK.width}
+            height={GALLERY_ARTWORK.height}
+            priority
+          />
+          <div className="portfolio-hero-title">
+            <p className="portfolio-hero-categories">星空画廊</p>
+            <h1 ref={heroHeading} tabIndex={-1}>
+              <DepthText
+                key={hasEntered ? "entered" : "preview"}
+                text="个人作品集"
+                layers={34}
+                depth={2.4}
+                depthColor="#3b82f6"
+                gradientDepth={false}
+                hoverPush={0.5}
+                float={false}
+                tilt={7.5}
+                pointerTracking={hasEntered}
+                smoothing={0.14}
+                perspective={900}
+                autoOrbit={hasEntered}
+                orbitSpeed={0.35}
+                fontSize="clamp(3rem, 12vw, 7rem)"
+                fontWeight={900}
+                shadow
+                outline={false}
+                intro={hasEntered}
+                faceColor="currentColor"
+              />
+            </h1>
+            <p className="portfolio-hero-caption">{GALLERY_COPY.heroCaption}</p>
+            <a href="#projects" className="portfolio-hero-link">
+              {GALLERY_COPY.projectLink}
+              <ArrowDown size={14} aria-hidden="true" />
+            </a>
           </div>
         </section>
 

@@ -1,10 +1,12 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { publicAsset } from "@/app/public-asset";
 import {
   CREATOR_PROFILE,
+  CREATOR_TOOLKIT,
   EDITION_COPY,
   PORTFOLIO_PROJECTS,
   PortfolioProject,
@@ -16,13 +18,13 @@ import { useTheme } from "./ThemeContext";
 import { Navbar } from "./Navbar";
 import { ContactDetails } from "./ContactDetails";
 import { CreatorLanyard } from "./CreatorLanyard";
+import { CreatorPhilosophy } from "./CreatorPhilosophy";
 import { CreatorStatement } from "./CreatorStatement";
 import DepthText from "./DepthText";
 import { NoirExhibition } from "./NoirExhibition";
 import { ThemeBackdrop } from "./ThemeBackdrop";
 import { IntroCurtain } from "./IntroCurtain";
 import { ProjectVisualPreview } from "./ProjectVisualPreview";
-import { ProjectModal } from "./ProjectModal";
 import { SectionReveal } from "./SectionReveal";
 import { PortfolioEntry } from "./PortfolioEntry";
 import {
@@ -32,6 +34,8 @@ import {
 } from "lucide-react";
 
 type FilterKey = "all" | ProjectCategory;
+
+const ProjectModal = dynamic(() => import("./ProjectModal").then((module) => module.ProjectModal), { ssr: false });
 
 const FILTER_OPTIONS: { key: FilterKey; label: string }[] = [
   { key: "all", label: "全部作品" },
@@ -67,14 +71,52 @@ export function PortfolioApp() {
   const heroHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (hasEntered) heroHeading.current?.focus({ preventScroll: true });
-  }, [hasEntered]);
+    if (!hasEntered) return;
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target) {
+      target.scrollIntoView({ behavior: "instant" });
+    } else {
+      heroHeading.current?.focus({ preventScroll: true });
+    }
+  }, [hasEntered, theme]);
 
   const introduction = (
-    <section id="statement" className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
-      <div className="creator-intro-layout">
+    <section id="statement" aria-labelledby="creator-about-heading" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+      <div className="creator-intro-layout creator-profile-panel">
+        <div className="creator-profile-copy">
+          <div className="creator-profile-identity">
+            <p lang="en" className="creator-profile-label">ABOUT ME</p>
+            <h2 id="creator-about-heading" className="creator-profile-heading font-display">吴善正</h2>
+            <p className="creator-profile-role">AI 视频创作 · 独立开发 · 游戏与社区策划</p>
+            <p className="creator-profile-intent">求职意向 · AI 内容创作实习</p>
+            <p className="creator-profile-description">
+              我做过 AI 短片，也做过前后端开发，独立完成过微信小程序、Android 软件和网站。管理《我的世界》公会时，我做了一个启动器，方便成员使用同一套整合包，也为两个 Minecraft 服务器提供过策划参考。
+            </p>
+          </div>
+          <CreatorPhilosophy />
+        </div>
+        <div className="creator-profile-sidebar">
+          <div className="creator-id-card">
+            <CreatorLanyard />
+            <p className="creator-id-caption">
+              <span><time dateTime="2008-01-07">2008 年 1 月 7 日</time>出生</span>
+              <span>沈阳 · 在校就读</span>
+            </p>
+          </div>
+          <div className="creator-toolkit">
+            <h3 className="font-display text-lg font-bold text-[var(--text-primary)]">常用工具</h3>
+            <ul className="creator-toolkit-list">
+              {CREATOR_TOOLKIT.tools.map((tool) => <li key={tool}>{tool}</li>)}
+            </ul>
+            <dl className="creator-toolkit-meta">
+              <div><dt>开发语言</dt><dd>{CREATOR_TOOLKIT.language}</dd></div>
+              <div><dt>正在学习</dt><dd>{CREATOR_TOOLKIT.learning}</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+      <div className="mt-10 sm:mt-14">
         <CreatorStatement theme={theme} />
-        <CreatorLanyard />
       </div>
       <div id="intro-contact" className="mt-10 border-t border-[var(--border-subtle)] pt-8 sm:mt-14 sm:pt-10">
         <ContactDetails />
@@ -106,7 +148,7 @@ export function PortfolioApp() {
 
       <div className="portfolio-content relative z-10" inert={!hasEntered} data-entered={hasEntered} data-revealing={isRevealing}>
         {isRevealing && <IntroCurtain />}
-        <Navbar />
+        {hasEntered && <Navbar />}
 
         <section className={hasEntered ? "portfolio-hero" : "portfolio-hero portfolio-hero-preview"}>
           <div className="portfolio-hero-art" aria-hidden="true" />
@@ -165,17 +207,17 @@ export function PortfolioApp() {
             </div>
           </div>
         </section>
+        {hasEntered && <>
+        {introduction}
         {theme === "noir" ? (
           <NoirExhibition
             projects={filteredProjects}
-            intro={introduction}
             filters={projectFilters}
             showFullExhibition={activeFilter === "all"}
             onOpen={setSelectedProject}
           />
         ) : (
           <>
-            {introduction}
             <section
               id="projects"
               className="border-y py-16 sm:py-20"
@@ -453,7 +495,7 @@ export function PortfolioApp() {
               </summary>
               <p className="mt-2 text-sm text-[var(--text-secondary)]">QQ 音乐 · 冷热交替处</p>
               <Image
-                src={publicAsset("/projects/qq-music-profile.png")}
+                src={publicAsset("/projects/qq-music-profile.webp")}
                 alt="QQ 音乐账号「冷热交替处」的主页截图"
                 width={860}
                 height={320}
@@ -462,9 +504,10 @@ export function PortfolioApp() {
             </details>
           </div>
         </footer>
+        </>}
       </div>
 
-      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+      {selectedProject && <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />}
     </div>
   );
 }

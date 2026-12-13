@@ -11,7 +11,7 @@ export function Navbar() {
     <header className="portfolio-nav">
       <div className="portfolio-nav-inner">
         <nav aria-label="作品集导航" className="portfolio-nav-links">
-          <a href="#statement">{copy.statementLink}</a>
+          <a href="#statement">关于我</a>
           <a href="#projects">{copy.projectsTitle}</a>
           <a href="#inspirations">{copy.inspirationsLink}</a>
         </nav>

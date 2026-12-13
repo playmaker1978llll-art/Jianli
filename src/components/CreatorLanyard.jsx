@@ -37,7 +37,7 @@ export function CreatorLanyard() {
   return (
     <figure ref={stage} className="creator-lanyard">
       <div className="creator-lanyard-still">
-        <Image src={frontImage} width={920} height={920} alt="创作者的证件照" />
+        <Image src={frontImage} width={760} height={760} alt="吴善正的工牌照片" />
       </div>
       {isNear && allowMotion && (
         <div className="creator-lanyard-scene" aria-hidden="true">

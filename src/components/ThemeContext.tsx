@@ -5,6 +5,7 @@ import { THEME_EDITIONS, ThemeId } from "@/data/portfolio";
 
 interface ThemeContextValue {
   theme: ThemeId;
+  isThemeReady: boolean;
   setTheme: (next: ThemeId) => void;
   hasEntered: boolean;
   enter: () => void;
@@ -24,6 +25,7 @@ function isValidTheme(value: string | null): value is ThemeId {
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeId>("crimson");
+  const [isThemeReady, setIsThemeReady] = useState(false);
   const [hasEntered, setHasEntered] = useState(false);
   const [isRevealing, setIsRevealing] = useState(false);
   const midpointTimer = useRef<number | undefined>(undefined);
@@ -47,6 +49,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
     const themeFrame = window.requestAnimationFrame(() => {
       setThemeState(initial);
+      setIsThemeReady(true);
       document.documentElement.setAttribute("data-theme", initial);
     });
 
@@ -90,12 +93,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
       const url = new URL(window.location.href);
       url.searchParams.set("theme", next);
+      url.hash = "";
       window.history.replaceState(window.history.state, "", url);
+      window.scrollTo({ top: 0, behavior: "instant" });
     });
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, setTheme, hasEntered, enter, isRevealing }}>
+    <ThemeContext.Provider value={{ theme, isThemeReady, setTheme, hasEntered, enter, isRevealing }}>
       {children}
     </ThemeContext.Provider>
   );

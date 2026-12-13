@@ -1,9 +1,11 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
 import { publicAsset } from "@/app/public-asset";
-import ReflectiveCard from "./ReflectiveCard";
 import { useTheme } from "./ThemeContext";
+
+const ReflectiveCard = dynamic(() => import("./ReflectiveCard"), { ssr: false });
 
 const finishes = {
   crimson: { tint: "#e1a298", radius: 2, material: "dark" },

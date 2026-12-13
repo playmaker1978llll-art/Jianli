@@ -111,7 +111,6 @@ export const EDITION_COPY = {
     projectLink: "查看项目",
     projectsTitle: "项目陈列",
     projectsDisplayTitle: "Selected Work",
-    statementLink: "创作者档案",
     statementDisplayTitle: "Behind the Work",
     inspirationsTitle: "选题与制作拆解",
     inspirationsDisplayTitle: "Creative Process",
@@ -123,7 +122,6 @@ export const EDITION_COPY = {
     projectLink: "翻看手记",
     projectsTitle: "摊在草地上的手记",
     projectsDisplayTitle: "Project Notes",
-    statementLink: "手记序言",
     statementDisplayTitle: "Field Journal",
     inspirationsTitle: "留在页边的笔记",
     inspirationsDisplayTitle: "In the Margins",
@@ -135,7 +133,6 @@ export const EDITION_COPY = {
     projectLink: "进入展厅",
     projectsTitle: "星空展厅",
     projectsDisplayTitle: "The Gallery",
-    statementLink: "策展人手札",
     statementDisplayTitle: "Curator’s Note",
     inspirationsTitle: "展览附记",
     inspirationsDisplayTitle: "Exhibit Notes",
@@ -147,7 +144,6 @@ export const EDITION_COPY = {
   projectLink: string;
   projectsTitle: string;
   projectsDisplayTitle: string;
-  statementLink: string;
   statementDisplayTitle: string;
   inspirationsTitle: string;
   inspirationsDisplayTitle: string;
@@ -187,6 +183,33 @@ export const CREATOR_PROFILE: CreatorProfile = {
     socialHandle: "B 站 LV6（小闪电） · 也使用 X、TikTok",
     availability: "可通过邮件或微信联系我，交流作品与制作过程。",
   },
+};
+
+export const CREATOR_TOOLKIT = {
+  tools: [
+    "Antigravity", "DeepSeek Harness", "TraeCodeCN", "WockBuddy",
+    "Orca", "Codex", "TapNow", "DaVinci Resolve", "OpenFilm", "Descript", "天问Block",
+  ],
+  language: "Java",
+  learning: "FL Studio",
+};
+
+export const CREATOR_PHILOSOPHY = {
+  summary: [
+    "我认为，设计的本质是对人类感知、认知、情绪与行为之间关系的理解，以及对这种关系的有意识构建。",
+    "视觉是感知的入口，认知是理解的过程，情绪是体验的反馈，行为是设计作用的结果。",
+    "真正决定体验质量的，往往并非宏观层面的功能差异，而是那些能够潜移默化地影响注意力分配、心理预期、认知成本与行为决策的微观设计变量。",
+    "我致力于通过对人类心理机制的持续探索，将抽象的认知规律转化为具体的视觉语言、交互机制、动态表达与技术逻辑，实现从感知到认知、从情绪到行为的完整体验闭环。",
+  ],
+  full: [
+    "曾参与两个大型 Minecraft 服务器的策划工作，在项目实践中逐步建立了以认知心理学、行为科学、视觉感知及人机交互为基础的跨领域设计思维。",
+    "关注人类在不同情境下的感知加工、选择性注意、认知建构、情绪唤醒、行为动机、奖赏预期、决策偏差及反馈强化等心理活动，善于通过用户视角模拟与行为路径推演，分析外部刺激、环境变量及交互机制对个体认知、情绪与决策行为产生的潜在影响。",
+    "具备独立的审美体系与设计判断能力，重视格式塔知觉原理、视觉显著性、信息层级、认知负荷、心理预期及情感化设计在实际场景中的应用。对设计细节具有较高的敏感度，关注微观设计变量如何影响宏观体验，以及细微的视觉与交互差异如何改变用户的感知、判断与行为选择。",
+    "在游戏策划中，能够通过 NPC 空间布局、玩家视域、环境叙事、交互触发机制及反馈闭环，推演玩家的注意力分配、空间认知、探索动机、心理预期与沉浸体验。",
+    "在产品设计与开发中，注重用户心智模型、信息架构、视觉动线、操作可供性、交互成本、认知摩擦及行为反馈机制，通过对用户行为路径的系统化分析，降低认知负荷与决策成本，提升操作效率、系统易用性与体验连贯性。",
+    "在动画与动态视觉设计方面，关注视觉注意力引导、运动知觉、时间感知、情绪唤醒、叙事节奏及心理预期，通过镜头语言、构图、动态反馈与视觉节奏的协同，强化信息传达与情绪表达。",
+    "持续探索人类感知、认知、情绪、动机与行为决策之间的内在关联，致力于将心理机制、审美逻辑、交互策略与技术实现相结合，使设计不仅满足功能需求，更能够顺应人类认知规律，实现具有行为引导价值、情感表现力与系统效率的综合体验。",
+  ],
 };
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
@@ -268,7 +291,7 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     tapNowAngle: "可以做一条具体场景的功能演示，从选实例、确认对的版本，到开游戏，把同步整合包的缘由讲明白。",
     toolsOrStack: ["桌面客户端", "Minecraft 整合包"],
     keyHighlights: ["界面包括版本中心、模组中心、整合包、资源包和实例启动。"],
-    posterUrl: "/projects/sanqiuye-launcher.png",
+    posterUrl: "/projects/sanqiuye-launcher.webp",
     visualAccent: { primary: "#66a884", secondary: "#192e2d", pattern: "grid", badgeText: "玩家端" },
   },
   {

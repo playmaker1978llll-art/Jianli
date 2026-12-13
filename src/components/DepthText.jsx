@@ -213,6 +213,7 @@ const DepthText = ({
     };
 
     const handlePointerMove = event => {
+      if (!visible) return;
       const rect = root.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
 
@@ -262,7 +263,7 @@ const DepthText = ({
     };
 
     if (canTrackPointer) {
-      window.addEventListener('pointermove', handlePointerMove);
+      window.addEventListener('pointermove', handlePointerMove, { passive: true });
       window.addEventListener('pointerout', handlePointerOut);
       window.addEventListener('blur', handlePointerLeave);
     }

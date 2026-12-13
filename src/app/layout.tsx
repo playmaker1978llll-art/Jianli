@@ -7,19 +7,21 @@ import { publicAsset } from "./public-asset";
 
 const notoSansSC = Noto_Sans_SC({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "900"],
+  weight: "variable",
   variable: "--font-sans-sc",
 });
 
 const notoSerifSC = Noto_Serif_SC({
   subsets: ["latin"],
-  weight: ["600", "700", "900"],
+  weight: "variable",
+  preload: false,
   variable: "--font-serif-sc",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "variable",
+  preload: false,
   variable: "--font-mono",
 });
 

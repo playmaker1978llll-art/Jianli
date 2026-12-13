@@ -57,13 +57,11 @@ function Exhibit({
 
 export function NoirExhibition({
   projects,
-  intro,
   filters,
   showFullExhibition,
   onOpen,
 }: {
   projects: PortfolioProject[];
-  intro: ReactNode;
   filters: ReactNode;
   showFullExhibition: boolean;
   onOpen: OpenProject;
@@ -100,8 +98,6 @@ export function NoirExhibition({
           </div>
         </div>
       )}
-
-      {intro}
 
       {bridge && (
         <div className="noir-room-bridge">

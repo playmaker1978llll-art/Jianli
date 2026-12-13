@@ -6,8 +6,9 @@ import { useTheme } from "./ThemeContext";
 
 const Topography = dynamic(() => import("./Topography"), { ssr: false });
 const HoloMosaic = dynamic(() => import("./HoloMosaic"), { ssr: false });
+const MAX_BACKGROUND_PIXELS = 1_100_000;
 
-function NoirMosaic() {
+function NoirMosaic({ dpr }: { dpr: number }) {
   const [isHeroInView, setIsHeroInView] = useState(false);
 
   useEffect(() => {
@@ -42,16 +43,29 @@ function NoirMosaic() {
         mouseInteraction={isHeroInView}
         flipOnClick={isHeroInView}
         fade={0.2}
-        dpr={1}
+        dpr={dpr}
       />
     </div>
   );
 }
 
 export function ThemeBackdrop() {
-  const { theme } = useTheme();
+  const { theme, isThemeReady } = useTheme();
+  const [dpr, setDpr] = useState(1);
+
+  useEffect(() => {
+    if (!isThemeReady || theme === "archive") return;
+    const update = () => {
+      const viewportPixels = window.innerWidth * window.innerHeight;
+      setDpr(Math.min(1, Math.sqrt(MAX_BACKGROUND_PIXELS / viewportPixels)));
+    };
+    update();
+    window.addEventListener("resize", update, { passive: true });
+    return () => window.removeEventListener("resize", update);
+  }, [isThemeReady, theme]);
+
   if (theme === "noir") {
-    return <NoirMosaic />;
+    return <NoirMosaic dpr={dpr} />;
   }
 
   if (theme === "archive") {
@@ -107,7 +121,7 @@ export function ThemeBackdrop() {
 
   return (
     <div className="crimson-terrain pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-      <Topography
+      {isThemeReady && <Topography
         color="#e02f2f"
         lineCount={26}
         lineWidth={1.2}
@@ -123,9 +137,9 @@ export function ThemeBackdrop() {
         clickEffect="pulse"
         markers="dots"
         glitch={0.35}
-        dpr={1}
+        dpr={dpr}
         style={{ opacity: 0.76 }}
-      />
+      />}
     </div>
   );
 }

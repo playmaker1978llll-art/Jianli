@@ -32,7 +32,7 @@ export function ProjectVisualPreview({ project, compact = true }: ProjectVisualP
           poster={poster}
           controls
           playsInline
-          preload="metadata"
+          preload="none"
           className="block max-h-[66dvh] max-w-full object-contain"
         />
       </div>

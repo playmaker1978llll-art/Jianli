@@ -1,12 +1,6 @@
-# Jianli
-监理
-
 # 个人作品集网站（AI 视频 · 小程序 · 自建网站 · 玩法拆解）
 
-专为创意与技术团队（如 TapNow 面试官）审阅打造的多风格作品集网站，内置三套可实时切换的视觉版本：
-1. **赤铁 · 工业版** (`?theme=crimson`)
-2. **复盘手记 · 社论版** (`?theme=archive`)
-3. **暗夜画廊 · 影院版** (`?theme=noir`)
+以星空画廊呈现 AI 短片、自研软件、小程序和社区网站。原先带风格参数的链接也会打开同一个画廊。
 
 在线作品集发布在 [GitHub Pages](https://playmaker1978llll-art.github.io/Jianli/)。推送到 `main` 后，`Publish portfolio` 工作流会构建并部署网站。
 

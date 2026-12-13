@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ArrowDown, Play } from "lucide-react";
 import type { ReactNode } from "react";
 import { publicAsset } from "@/app/public-asset";
-import { EDITION_COPY, type PortfolioProject } from "@/data/portfolio";
+import { GALLERY_COPY, type PortfolioProject } from "@/data/portfolio";
 import { ProjectVisualPreview } from "./ProjectVisualPreview";
 
 type Frame = "arch" | "circle" | "portal" | "wide";
@@ -78,7 +78,7 @@ export function NoirExhibition({
       <div className="noir-room-opening">
         <div className="noir-room-inner noir-opening-layout">
           <div className="noir-opening-copy">
-            <h2 className="noir-room-title font-display">{EDITION_COPY.noir.projectsTitle}</h2>
+            <h2 className="noir-room-title font-display">{GALLERY_COPY.projectsTitle}</h2>
             <p>这里展出我做过的 AI 短片、社区网站和日常工具。点开展品，可以看原片或体验方式。</p>
             {filters}
           </div>

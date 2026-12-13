@@ -1,15 +1,4 @@
-export type ThemeId = "crimson" | "archive" | "noir";
-
 export type ProjectCategory = "video" | "miniprogram" | "website" | "app";
-
-export interface ThemeMeta {
-  id: ThemeId;
-  name: string;
-  shortName: string;
-  englishTag: string;
-  description: string;
-  previewColors: [string, string, string];
-}
 
 export interface PortfolioProject {
   id: string;
@@ -78,70 +67,21 @@ export interface CreatorProfile {
   };
 }
 
-export const THEME_EDITIONS: ThemeMeta[] = [
-  {
-    id: "crimson",
-    name: "赤铁 · 工业版",
-    shortName: "赤铁",
-    englishTag: "IRONWORKS / GOTHIC",
-    description: "锈红压在铁灰网格上，硬边与高反差突出网感、短片张力与核心观点。",
-    previewColors: ["#09090B", "#E11D2E", "#FAFAFA"],
-  },
-  {
-    id: "archive",
-    name: "复盘手记 · 怀旧手稿",
-    shortName: "复盘手记",
-    englishTag: "HISTORICAL NOTEBOOK",
-    description: "草地上错落摆放的纸质手册，保留套色印章、批注和旧纸纹理。",
-    previewColors: ["#EFE8D8", "#8B261D", "#2B2118"],
-  },
-  {
-    id: "noir",
-    name: "暗夜画廊 · 星空展馆",
-    shortName: "暗夜画廊",
-    englishTag: "STARRY GALLERY",
-    description: "近黑的展厅里，弧形星带徐徐闪烁，星尘散在各件作品周围。",
-    previewColors: ["#05070E", "#E2B887", "#F8FAFC"],
-  },
-];
+export const GALLERY_ARTWORK = {
+  src: "/gallery-collage.jpg",
+  width: 1199,
+  height: 706,
+  alt: "钴蓝字样、灰白雕塑、斜放画框和飞鸟组成的拼贴",
+};
 
-export const EDITION_COPY = {
-  crimson: {
-    heroCaption: "AI 短片、独立开发与社区项目。每件作品都有一份制作拆解。",
-    projectLink: "查看项目",
-    projectsTitle: "项目陈列",
-    statementLink: "创作者档案",
-    inspirationsTitle: "选题与制作拆解",
-    inspirationsLink: "选题拆解",
-    inspirationLabels: ["参考", "吸引力", "可复刻的做法"],
-  },
-  archive: {
-    heroCaption: "这几本手记，记着我为什么动手，还有每一版试到了哪儿。",
-    projectLink: "翻看手记",
-    projectsTitle: "摊在草地上的手记",
-    statementLink: "手记序言",
-    inspirationsTitle: "留在页边的笔记",
-    inspirationsLink: "页边笔记",
-    inspirationLabels: ["当时看见的", "我记下来的原因", "下回可以这样试"],
-  },
-  noir: {
-    heroCaption: "星空下陈列着三支短片和几件日常工具。可以从任何一件作品看起。",
-    projectLink: "进入展厅",
-    projectsTitle: "星空展厅",
-    statementLink: "策展人手札",
-    inspirationsTitle: "展览附记",
-    inspirationsLink: "展览附记",
-    inspirationLabels: ["参考作品", "观看线索", "延伸玩法"],
-  },
-} satisfies Record<ThemeId, {
-  heroCaption: string;
-  projectLink: string;
-  projectsTitle: string;
-  statementLink: string;
-  inspirationsTitle: string;
-  inspirationsLink: string;
-  inspirationLabels: [string, string, string];
-}>;
+export const GALLERY_COPY = {
+  heroCaption: "三支 AI 短片，以及我为公会、备考和社区做的工具。",
+  projectLink: "进入展厅",
+  projectsTitle: "星空展厅",
+  statementLink: "策展人手札",
+  inspirationsTitle: "展览附记",
+  inspirationLabels: ["参考作品", "观看线索", "延伸玩法"],
+};
 
 export const CREATOR_PROFILE: CreatorProfile = {
   name: "个人作品集",
@@ -336,7 +276,7 @@ export const WEBSITE_INSPIRATIONS: InspirationEntry[] = [
     platformTag: "网站灵感",
     whatInspiredMe: "大画面、少量文字和点击后才触发的开场，适合给作品集立一个第一眼就能记住的入口。",
     whyItSpread: "先让访客看到一个清楚的主视觉，再提供浏览作品的入口，访客能快速知道站里有什么。",
-    howToRemixWithTapNow: "如果改成一条短片，可以把雕塑背景替换为不同作品画面，保留横纹揭幕和固定标题。",
+    howToRemixWithTapNow: "如果改成一条短片，可以把开场拼贴替换为不同作品画面，保留横纹揭幕和固定标题。",
     tags: ["展厅构图", "横纹揭幕"],
   },
   {

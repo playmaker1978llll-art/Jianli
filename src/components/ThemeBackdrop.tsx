@@ -1,8 +1,10 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import React, { useEffect, useRef } from "react";
 import { useTheme } from "./ThemeContext";
 
+const Topography = dynamic(() => import("./Topography"), { ssr: false });
 const TAU = 2 * Math.PI;
 
 function starlight(inBand: boolean) {
@@ -149,34 +151,27 @@ export function ThemeBackdrop() {
     );
   }
 
-  // 赤铁版
   return (
-    <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(circle at 82% 14%, rgba(225, 29, 46, 0.24), transparent 44%), radial-gradient(circle at 10% 82%, rgba(225, 29, 46, 0.14), transparent 40%), #08080a",
-        }}
+    <div className="crimson-terrain pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <Topography
+        color="#e02f2f"
+        lineCount={26}
+        lineWidth={1.2}
+        elevation={1}
+        foreground={0.2}
+        tilt={24}
+        speed={0.25}
+        direction="forward"
+        glow={1}
+        depthOfField={0.7}
+        fog={0.35}
+        hoverEffect="light"
+        clickEffect="pulse"
+        markers="dots"
+        glitch={0.35}
+        dpr={1}
+        style={{ opacity: 0.76 }}
       />
-      {/* Sharp architectural red-black grid */}
-      <div
-        className="absolute inset-0 opacity-80"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(225, 29, 46, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px)",
-          backgroundSize: "44px 44px",
-        }}
-      />
-      {/* Diagonal high-contrast editorial stripe watermark */}
-      <div
-        className="absolute -right-28 top-32 h-36 w-[520px] -rotate-12 opacity-[0.06]"
-        style={{
-          backgroundImage:
-            "repeating-linear-gradient(45deg, #e11d2e, #e11d2e 14px, transparent 14px, transparent 28px)",
-        }}
-      />
-
     </div>
   );
 }

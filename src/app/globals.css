@@ -103,10 +103,14 @@ body {
   transform: none;
 }
 
+.crimson-terrain {
+  background: radial-gradient(ellipse at 58% 88%, #201013, transparent 70%), #08080a;
+}
+
 [data-theme="crimson"] #projects {
   --accent: #cc7a70;
   --text-on-accent: #201514;
-  background-color: #100f10;
+  background-color: rgb(13 12 14 / 66%);
   overflow: clip;
 }
 
@@ -937,12 +941,13 @@ html:has(.portfolio-entry) .portfolio-top {
 }
 
 [data-theme="crimson"] .portfolio-hero-art {
-  opacity: 0.27;
-  filter: grayscale(0.8);
+  display: none;
 }
 
 [data-theme="crimson"] .portfolio-hero::after {
-  background: linear-gradient(116deg, #100b0c75, transparent 56%, #240d14a8);
+  background:
+    radial-gradient(ellipse 44% 33% at 50% 53%, rgb(8 8 10 / 91%) 16%, transparent),
+    linear-gradient(180deg, rgb(8 8 10 / 65%), transparent 32%, transparent 84%, rgb(8 8 10 / 48%));
 }
 
 [data-theme="archive"] .portfolio-hero {

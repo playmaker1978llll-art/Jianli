@@ -529,8 +529,8 @@ body {
 }
 
 [data-theme="noir"] #projects {
-  --gallery-stone: #262128;
-  --gallery-night: #10131e;
+  --gallery-stone: rgb(32 26 35 / 78%);
+  --gallery-night: rgb(11 13 24 / 82%);
   background-color: rgb(4 4 10 / 12%);
   overflow: clip;
 }
@@ -542,7 +542,7 @@ body {
 
 .noir-room-opening {
   padding-block: clamp(4rem, 9vw, 8rem) clamp(4rem, 8vw, 7rem);
-  background: rgb(17 14 25 / 48%);
+  background: rgb(17 14 25 / 64%);
 }
 
 .noir-opening-layout,
@@ -893,8 +893,12 @@ body {
   padding-inline: 0;
 }
 
-.noir-horizon {
-  background: radial-gradient(ellipse 76% 17% at 50% 59%, rgb(230 218 197 / 4.8%), transparent 91%), #04040a;
+.noir-mosaic {
+  background: radial-gradient(ellipse at 50% 57%, #17131d, #080810 80%);
+}
+
+.noir-mosaic .holo-mosaic-container {
+  opacity: 0.62;
 }
 
 @media (max-width: 48rem) {
@@ -1059,14 +1063,13 @@ html:has(.portfolio-entry) .portfolio-top {
 }
 
 [data-theme="noir"] .portfolio-hero-art {
-  background-position: 58% 41%;
-  filter: grayscale(0.6);
-  opacity: 0.82;
-  mask-image: linear-gradient(90deg, rgb(0 0 0 / 70%), black 20% 67%, rgb(0 0 0 / 25%));
+  display: none;
 }
 
 [data-theme="noir"] .portfolio-hero::after {
-  background: linear-gradient(180deg, #04040ab3, #04040a25 28%, #04040a51 55%, #04040ad9 88%, #04040a);
+  background:
+    radial-gradient(ellipse 44% 35% at 50% 51%, rgb(7 6 12 / 82%) 6%, transparent),
+    linear-gradient(180deg, rgb(7 6 12 / 54%), transparent 27% 78%, rgb(7 6 12 / 66%));
 }
 
 [data-theme="noir"] .portfolio-nav {
